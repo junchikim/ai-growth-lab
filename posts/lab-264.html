@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>그로스 담당자가 활성 유저 데이터를 쌓고도 다음 액션을 설계하지 못하는 이유 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="활성 유저 데이터를 쌓고도 다음 액션을 설계하지 못하는 그로스 담당자를 위한 실전 프레임워크. 활성의 질 재정의, 행동 역추적, 세그먼트 매트릭스 구성까지 단계별로 정리했다.">
 <meta property="og:title" content="그로스 담당자가 활성 유저 데이터를 쌓고도 다음 액션을 설계하지 못하는 이유"><meta property="og:description" content="활성 유저 데이터를 쌓고도 다음 액션을 설계하지 못하는 그로스 담당자를 위한 실전 프레임워크. 활성의 질 재정의, 행동 역추적, 세그먼트 매트릭스 구성까지 단계별로 정리했다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-264.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-264.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"그로스 담당자가 활성 유저 데이터를 쌓고도 다음 액션을 설계하지 못하는 이유","description":"활성 유저 데이터를 쌓고도 다음 액션을 설계하지 못하는 그로스 담당자를 위한 실전 프레임워크. 활성의 질 재정의, 행동 역추적, 세그먼트 매트릭스 구성까지 단계별로 정리했다.","image":"https://images.unsplash.com/photo-1786861462659-8d3fff41c04e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyOHx8YnVzaW5lc3MlMjBhbmFseXRpY3MlMjBsYXB0b3B8ZW58MXwwfHx8MTc4NjkyNDg5N3ww&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-264.html"},"datePublished":"2026-08-17","dateModified":"2026-08-17"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"그로스 담당자가 활성 유저 데이터를 쌓고도 다음 액션을 설계하지 못하는 이유","description":"활성 유저 데이터를 쌓고도 다음 액션을 설계하지 못하는 그로스 담당자를 위한 실전 프레임워크. 활성의 질 재정의, 행동 역추적, 세그먼트 매트릭스 구성까지 단계별로 정리했다.","image":"https://images.unsplash.com/photo-1786861462659-8d3fff41c04e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyOHx8YnVzaW5lc3MlMjBhbmFseXRpY3MlMjBsYXB0b3B8ZW58MXwwfHx8MTc4NjkyNDg5N3ww&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-264.html"},"datePublished":"2026-08-17","dateModified":"2026-08-17"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"활성 유저 기준을 어떻게 설정해야 액션 설계에 유리한가","acceptedAnswer":{"@type":"Answer","text":"활성 유저 기준은 서비스의 핵심 가치 전달 여부를 기준으로 설정한다. \"로그인\"이나 \"방문\"은 측정 편의를 위한 기준이지, 액션 설계를 위한 기준이 아니다. 핵심 가치가 콘텐츠 소비라면 특정 콘텐츠를 일정 시간 이상 소비한 유저, 거래 플랫폼이라면 거래 완료 유저를 활성의 기준으로 삼는다. 이 기준을 정하면 표면 활성과 심층 활성의 경계가 생기고, 그 경계 위에서 액션이 설계된다."}},{"@type":"Question","name":"세그먼트가 너무 많아지면 오히려 관리가 어려워지지 않는가","acceptedAnswer":{"@type":"Answer","text":"세그먼트는 액션을 달리할 수 있을 때만 의미가 있다. 세그먼트를 나눴는데 동일한 메시지를 보낼 것이라면, 그 세그먼트는 불필요하다. 실무에서는 우선순위가 높은 세그먼트 3~5개를 먼저 정의하고, 각각에 대해 목표·수단·메시지를 명시하는 것부터 시작한다. 세그먼트 수를 늘리는 것보다 각 세그먼트에 대한 액션 완결성을 높이는 것이 먼저다."}},{"@type":"Question","name":"소규모 팀에서 행동 역추적 분석을 실행하기 어려운 경우 어떻게 접근하는가","acceptedAnswer":{"@type":"Answer","text":"전체 유저 행동 흐름 분석이 어렵다면, 전환이 일어난 유저 10~20명의 행동 로그를 직접 열람하는 방식으로 시작한다. 도구보다 관찰이 먼저다. 이들이 전환 직전에 공통으로 거친 페이지, 기능, 시간대를 메모하면 가설이 만들어진다. 이 가설을 기반으로 트리거 조건을 설정하고, 이후 자동화 도구나 생성형 AI를 활용한 분석 체계로 확장하면 된다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">CRM & 그로스</span><span class="post-date">2026. 8. 17.</span></div>
   <h1 class="post-title">그로스 담당자가 활성 유저 데이터를 쌓고도 다음 액션을 설계하지 못하는 이유</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1786861462659-8d3fff41c04e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyOHx8YnVzaW5lc3MlMjBhbmFseXRpY3MlMjBsYXB0b3B8ZW58MXwwfHx8MTc4NjkyNDg5N3ww&ixlib=rb-4.1.0&q=80&w=1080" alt="그로스 담당자가 활성 유저 데이터를 쌓고도 다음 액션을 설계하지 못하는 이유" style="width:100%;height:400px;object-fit:cover;border-radius:12px;"></figure>
@@ -148,7 +141,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <h4 style="font-size:18px;font-weight:600;color:#e2e8f0;margin:32px 0 10px;">Q. 소규모 팀에서 행동 역추적 분석을 실행하기 어려운 경우 어떻게 접근하는가</h4>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">전체 유저 행동 흐름 분석이 어렵다면, 전환이 일어난 유저 10~20명의 행동 로그를 직접 열람하는 방식으로 시작한다. 도구보다 관찰이 먼저다. 이들이 전환 직전에 공통으로 거친 페이지, 기능, 시간대를 메모하면 가설이 만들어진다. 이 가설을 기반으로 트리거 조건을 설정하고, 이후 자동화 도구나 생성형 AI를 활용한 분석 체계로 확장하면 된다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid #065f46;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">CRM을 발송 도구가 아닌 운영 시스템으로 바꾸고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#6ee7b7;line-height:1.6;">Retous는 고객의 상태를 추적하고, 행동 기반 자동화 캠페인을 설계하는 CRM 솔루션입니다.</p><a href="https://www.reinventing.kr/retous?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-264&utm_content=retous_main" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-264',cta_type:'retous_main',category:'CRM & 그로스'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#059669,#0d9488);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Retous 알아보기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">전체 유저 행동 흐름 분석이 어렵다면, 전환이 일어난 유저 10~20명의 행동 로그를 직접 열람하는 방식으로 시작한다. 도구보다 관찰이 먼저다. 이들이 전환 직전에 공통으로 거친 페이지, 기능, 시간대를 메모하면 가설이 만들어진다. 이 가설을 기반으로 트리거 조건을 설정하고, 이후 자동화 도구나 생성형 AI를 활용한 분석 체계로 확장하면 된다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid #065f46;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">CRM을 발송 도구가 아닌 운영 시스템으로 바꾸고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#6ee7b7;line-height:1.6;">Retous는 고객의 상태를 추적하고, 행동 기반 자동화 캠페인을 설계하는 CRM 솔루션입니다.</p><a href="https://www.reinventing.kr/retous?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-264&utm_content=retous_main" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#059669,#0d9488);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Retous 알아보기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

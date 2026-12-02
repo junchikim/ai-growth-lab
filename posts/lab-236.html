@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>워크플로우 자동화 플랫폼 선택 시 반드시 확인해야 할 통합 연동 기준 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="워크플로우 자동화 플랫폼 선택 시 기능보다 중요한 통합 연동 기준을 정리했다. 연동 깊이, 웹훅 지원, 실시간 트리거 여부 등 도입 전 반드시 확인해야 할 4가지 체크리스트와 업종별 사례를 제공한다.">
 <meta property="og:title" content="워크플로우 자동화 플랫폼 선택 시 반드시 확인해야 할 통합 연동 기준"><meta property="og:description" content="워크플로우 자동화 플랫폼 선택 시 기능보다 중요한 통합 연동 기준을 정리했다. 연동 깊이, 웹훅 지원, 실시간 트리거 여부 등 도입 전 반드시 확인해야 할 4가지 체크리스트와 업종별 사례를 제공한다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-236.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-236.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"워크플로우 자동화 플랫폼 선택 시 반드시 확인해야 할 통합 연동 기준","description":"워크플로우 자동화 플랫폼 선택 시 기능보다 중요한 통합 연동 기준을 정리했다. 연동 깊이, 웹훅 지원, 실시간 트리거 여부 등 도입 전 반드시 확인해야 할 4가지 체크리스트와 업종별 사례를 제공한다.","image":"https://images.unsplash.com/photo-1770368787779-8472da646193?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHw5fHx3b3JrZmxvdyUyMGF1dG9tYXRpb24lMjBwbGF0Zm9ybSUyMGxhcHRvcCUyMGRhc2hib2FyZHxlbnwxfDB8fHwxNzg2MDYyOTg4fDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-236.html"},"datePublished":"2026-08-07","dateModified":"2026-08-07"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"워크플로우 자동화 플랫폼 선택 시 반드시 확인해야 할 통합 연동 기준","description":"워크플로우 자동화 플랫폼 선택 시 기능보다 중요한 통합 연동 기준을 정리했다. 연동 깊이, 웹훅 지원, 실시간 트리거 여부 등 도입 전 반드시 확인해야 할 4가지 체크리스트와 업종별 사례를 제공한다.","image":"https://images.unsplash.com/photo-1770368787779-8472da646193?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHw5fHx3b3JrZmxvdyUyMGF1dG9tYXRpb24lMjBwbGF0Zm9ybSUyMGxhcHRvcCUyMGRhc2hib2FyZHxlbnwxfDB8fHwxNzg2MDYyOTg4fDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-236.html"},"datePublished":"2026-08-07","dateModified":"2026-08-07"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"공식 커넥터가 없는 도구는 자동화 플랫폼과 연결할 수 없나요?","acceptedAnswer":{"@type":"Answer","text":"웹훅과 REST API 커스텀 연동을 지원하는 플랫폼이라면 공식 커넥터 없이도 연결이 가능하다. 다만 이 방식은 연결 대상 도구 측에서도 웹훅 발송이나 API 호출을 지원해야 한다. 자체 개발 시스템이나 레거시 솔루션을 쓰는 팀이라면 도입 전에 해당 도구의 API 문서를 먼저 확인하는 것이 순서다."}},{"@type":"Question","name":"무료 플랜으로 연동 기능을 충분히 테스트할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"대부분의 플랫폼은 무료 플랜에서 커넥터 수나 월간 실행 횟수를 제한한다. 웹훅 수신, 멀티스텝 워크플로우, 커스텀 HTTP 액션 같은 기능은 유료 플랜에서만 활성화되는 경우가 많다. 따라서 무료 플랜 테스트만으로 연동 가능 여부를 확정하면 실제 도입 후 기능 제한에 부딪힐 수 있다. 테스트 기간 동안 최소한 한 단계 높은 플랜을 사용해 핵심 시나리오를 검증하는 것이 현실적인 접근이다."}},{"@type":"Question","name":"연동 깊이를 확인하는 가장 빠른 방법은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"각 플랫폼의 공식 앱 디렉터리 또는 커넥터 문서 페이지에서 특정 앱을 검색하면 지원되는 트리거와 액션 목록을 확인할 수 있다. 목록만으로 부족하다면 해당 플랫폼 커뮤니티 포럼에서 동일한 앱을 연동한 사례를 검색하는 것이 실제 제약 조건을 파악하는 데 더 정확하다. 공식 문서가 최신 상태가 아닌 경우도 있으므로, 포럼의 최근 게시물 날짜를 반드시 확인한다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">자동화 & 워크플로우</span><span class="post-date">2026. 8. 7.</span></div>
   <h1 class="post-title">워크플로우 자동화 플랫폼 선택 시 반드시 확인해야 할 통합 연동 기준</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1770368787779-8472da646193?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHw5fHx3b3JrZmxvdyUyMGF1dG9tYXRpb24lMjBwbGF0Zm9ybSUyMGxhcHRvcCUyMGRhc2hib2FyZHxlbnwxfDB8fHwxNzg2MDYyOTg4fDA&ixlib=rb-4.1.0&q=80&w=1080" alt="워크플로우 자동화 플랫폼 선택 시 반드시 확인해야 할 통합 연동 기준" style="width:100%;height:400px;object-fit:cover;border-radius:12px;"></figure>
@@ -160,7 +153,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <h4 style="font-size:18px;font-weight:600;color:#e2e8f0;margin:32px 0 10px;">Q. 연동 깊이를 확인하는 가장 빠른 방법은 무엇인가요?</h4>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">각 플랫폼의 공식 앱 디렉터리 또는 커넥터 문서 페이지에서 특정 앱을 검색하면 지원되는 트리거와 액션 목록을 확인할 수 있다. 목록만으로 부족하다면 해당 플랫폼 커뮤니티 포럼에서 동일한 앱을 연동한 사례를 검색하는 것이 실제 제약 조건을 파악하는 데 더 정확하다. 공식 문서가 최신 상태가 아닌 경우도 있으므로, 포럼의 최근 게시물 날짜를 반드시 확인한다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-236&utm_content=flywheel_consult" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-236',cta_type:'flywheel_consult',category:'자동화 & 워크플로우'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">각 플랫폼의 공식 앱 디렉터리 또는 커넥터 문서 페이지에서 특정 앱을 검색하면 지원되는 트리거와 액션 목록을 확인할 수 있다. 목록만으로 부족하다면 해당 플랫폼 커뮤니티 포럼에서 동일한 앱을 연동한 사례를 검색하는 것이 실제 제약 조건을 파악하는 데 더 정확하다. 공식 문서가 최신 상태가 아닌 경우도 있으므로, 포럼의 최근 게시물 날짜를 반드시 확인한다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-236&utm_content=flywheel_consult" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

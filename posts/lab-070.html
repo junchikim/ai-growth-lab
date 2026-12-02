@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>당신의 CRM 자동화가 고객 충성도를 갉아먹는 진짜 원인 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="CRM 자동화가 오히려 고객 충성도를 낮추는 3가지 패턴과 재설계 원칙을 분석한다. 행동 기반 트리거, 세그먼트 설계, 자동화 경계선 설정까지 업종별 사례와 함께 정리했다.">
 <meta property="og:title" content="당신의 CRM 자동화가 고객 충성도를 갉아먹는 진짜 원인"><meta property="og:description" content="CRM 자동화가 오히려 고객 충성도를 낮추는 3가지 패턴과 재설계 원칙을 분석한다. 행동 기반 트리거, 세그먼트 설계, 자동화 경계선 설정까지 업종별 사례와 함께 정리했다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-070.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-070.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"당신의 CRM 자동화가 고객 충성도를 갉아먹는 진짜 원인","description":"CRM 자동화가 오히려 고객 충성도를 낮추는 3가지 패턴과 재설계 원칙을 분석한다. 행동 기반 트리거, 세그먼트 설계, 자동화 경계선 설정까지 업종별 사례와 함께 정리했다.","image":"https://images.unsplash.com/photo-1642177977596-36c73531208d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyMXx8Q1JNJTIwZGFzaGJvYXJkJTIwY3VzdG9tZXIlMjBhdXRvbWF0aW9uJTIwbGFwdG9wfGVufDF8MHx8fDE3ODEyMjI0OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-070.html"},"datePublished":"2026-06-12","dateModified":"2026-06-12"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"당신의 CRM 자동화가 고객 충성도를 갉아먹는 진짜 원인","description":"CRM 자동화가 오히려 고객 충성도를 낮추는 3가지 패턴과 재설계 원칙을 분석한다. 행동 기반 트리거, 세그먼트 설계, 자동화 경계선 설정까지 업종별 사례와 함께 정리했다.","image":"https://images.unsplash.com/photo-1642177977596-36c73531208d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyMXx8Q1JNJTIwZGFzaGJvYXJkJTIwY3VzdG9tZXIlMjBhdXRvbWF0aW9uJTIwbGFwdG9wfGVufDF8MHx8fDE3ODEyMjI0OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-070.html"},"datePublished":"2026-06-12","dateModified":"2026-06-12"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"CRM 자동화를 도입하면 고객 충성도가 낮아지는 건 피할 수 없는 일인가?","acceptedAnswer":{"@type":"Answer","text":"자동화 자체가 충성도를 낮추는 것이 아니다. 맥락 없이 반복되는 메시지, 행동을 무시한 시간 기반 트리거, 자동화가 모든 접점을 대체하는 구조가 문제다. 설계 원칙을 바꾸면 자동화는 오히려 충성도를 강화하는 도구가 된다."}},{"@type":"Question","name":"소규모 팀에서도 행동 기반 CRM 자동화를 구현할 수 있나?","acceptedAnswer":{"@type":"Answer","text":"가능하다. 복잡한 기술 스택이 필요한 것이 아니다. 시작점은 단 두 가지 세그먼트 분리다. '지난 30일 내 활성 고객'과 '30일 이상 비활성 고객'을 분리하고, 각각 다른 메시지를 보내는 것만으로도 기존 일괄 발송 대비 의미 있는 차이가 생긴다."}},{"@type":"Question","name":"자동화와 사람의 개입을 어떻게 나누는 기준을 정해야 하나?","acceptedAnswer":{"@type":"Answer","text":"고객의 감정적 무게와 의사결정 크기를 기준으로 나눈다. 정보 전달, 일정 안내, 반복 알림은 자동화 영역이다. 불만 해소, 고가 계약 갱신, 장기 이탈 방지는 사람이 담당해야 하는 영역이다. 이 경계를 팀 내부에서 문서로 명시해두는 것이 운영 일관성을 만든다. 다음 편에서는 ACT 모델을 실제 CRM 툴에 적용하는 단계별 설정 방법과, 자동화 시퀀스를 감사(audit)하는 체크리스트를 다룬다. CRM을 발송 도구가 아닌 운영 시스템으로 바꾸고 싶다면 Retous는 고객의 상태를 추적하고, 행동 기반 자동화 캠페인을 설계하는 CRM 솔루션입니다. Retous 알아보기 →"}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">CRM & 그로스</span><span class="post-date">2026. 6. 12.</span></div>
   <h1 class="post-title">당신의 CRM 자동화가 고객 충성도를 갉아먹는 진짜 원인</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1642177977596-36c73531208d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyMXx8Q1JNJTIwZGFzaGJvYXJkJTIwY3VzdG9tZXIlMjBhdXRvbWF0aW9uJTIwbGFwdG9wfGVufDF8MHx8fDE3ODEyMjI0OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="당신의 CRM 자동화가 고객 충성도를 갉아먹는 진짜 원인" style="width:100%;height:400px;object-fit:cover;border-radius:12px;"></figure>
@@ -148,7 +141,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">고객의 감정적 무게와 의사결정 크기를 기준으로 나눈다. 정보 전달, 일정 안내, 반복 알림은 자동화 영역이다. 불만 해소, 고가 계약 갱신, 장기 이탈 방지는 사람이 담당해야 하는 영역이다. 이 경계를 팀 내부에서 문서로 명시해두는 것이 운영 일관성을 만든다.</p>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다음 편에서는 ACT 모델을 실제 CRM 툴에 적용하는 단계별 설정 방법과, 자동화 시퀀스를 감사(audit)하는 체크리스트를 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid #065f46;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">CRM을 발송 도구가 아닌 운영 시스템으로 바꾸고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#6ee7b7;line-height:1.6;">Retous는 고객의 상태를 추적하고, 행동 기반 자동화 캠페인을 설계하는 CRM 솔루션입니다.</p><a href="https://www.reinventing.kr/retous?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-070&utm_content=retous_main" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-070',cta_type:'retous_main',category:'CRM & 그로스'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#059669,#0d9488);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Retous 알아보기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다음 편에서는 ACT 모델을 실제 CRM 툴에 적용하는 단계별 설정 방법과, 자동화 시퀀스를 감사(audit)하는 체크리스트를 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid #065f46;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">CRM을 발송 도구가 아닌 운영 시스템으로 바꾸고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#6ee7b7;line-height:1.6;">Retous는 고객의 상태를 추적하고, 행동 기반 자동화 캠페인을 설계하는 CRM 솔루션입니다.</p><a href="https://www.reinventing.kr/retous?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-070&utm_content=retous_main" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#059669,#0d9488);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Retous 알아보기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

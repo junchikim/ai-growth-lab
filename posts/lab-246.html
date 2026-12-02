@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>OCR 도입 검토 전 반드시 짚어야 할 체크리스트 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="OCR 도입 검토 전 반드시 확인해야 할 문서 유형 분류, 후처리 연동 구조, 허용 오류율 설정, 파일럿 설계 방법을 업종별 사례와 함께 정리했습니다.">
 <meta property="og:title" content="OCR 도입 검토 전 반드시 짚어야 할 체크리스트"><meta property="og:description" content="OCR 도입 검토 전 반드시 확인해야 할 문서 유형 분류, 후처리 연동 구조, 허용 오류율 설정, 파일럿 설계 방법을 업종별 사례와 함께 정리했습니다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-246.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-246.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"OCR 도입 검토 전 반드시 짚어야 할 체크리스트","description":"OCR 도입 검토 전 반드시 확인해야 할 문서 유형 분류, 후처리 연동 구조, 허용 오류율 설정, 파일럿 설계 방법을 업종별 사례와 함께 정리했습니다.","image":"https://images.unsplash.com/photo-1735825764485-93a381fd5779?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyOXx8ZG9jdW1lbnQlMjBzY2FubmluZyUyMHdvcmtmbG93JTIwYXV0b21hdGlvbiUyMGxhcHRvcHxlbnwxfDB8fHwxNzg2NDA4NTc3fDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-246.html"},"datePublished":"2026-08-11","dateModified":"2026-08-11"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"OCR 도입 검토 전 반드시 짚어야 할 체크리스트","description":"OCR 도입 검토 전 반드시 확인해야 할 문서 유형 분류, 후처리 연동 구조, 허용 오류율 설정, 파일럿 설계 방법을 업종별 사례와 함께 정리했습니다.","image":"https://images.unsplash.com/photo-1735825764485-93a381fd5779?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyOXx8ZG9jdW1lbnQlMjBzY2FubmluZyUyMHdvcmtmbG93JTIwYXV0b21hdGlvbiUyMGxhcHRvcHxlbnwxfDB8fHwxNzg2NDA4NTc3fDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-246.html"},"datePublished":"2026-08-11","dateModified":"2026-08-11"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"OCR 솔루션을 클라우드형과 온프레미스 중 어떻게 선택하나","acceptedAnswer":{"@type":"Answer","text":"처리 문서에 개인정보나 기밀 정보가 포함되는지를 먼저 판단한다. 의료기관이나 법무법인처럼 외부 서버 전송 자체가 내부 보안 정책에 저촉되는 경우에는 온프레미스가 현실적인 선택이다. 반면 처리량이 불규칙하고 초기 인프라 투자 여력이 없는 경우에는 클라우드형이 운영 부담이 적다. 두 기준이 충돌한다면 하이브리드 구성을 지원하는 솔루션을 우선 검토한다."}},{"@type":"Question","name":"OCR 도입 전 파일럿 테스트는 어떻게 설계하나","acceptedAnswer":{"@type":"Answer","text":"실제 업무에서 발생하는 문서 샘플을 최소 100건 이상 확보한 뒤, 문서 유형별로 균등하게 분류해 테스트한다. 인식률을 전체 평균으로만 보면 특정 유형에서 발생하는 오류를 놓친다. 유형별 오류 패턴을 분석해 허용 범위 안에 드는지 확인하는 것이 파일럿의 목적이다."}},{"@type":"Question","name":"OCR 도입 예산 책정 시 놓치기 쉬운 항목은 무엇인가","acceptedAnswer":{"@type":"Answer","text":"솔루션 라이선스 비용 외에 세 가지를 별도로 책정해야 한다. 첫째, 기존 시스템과의 연동 개발 비용이다. 둘째, 초기 템플릿 구성 및 학습 데이터 정제에 드는 내부 인력 시간이다. 셋째, 운영 초기 검수 인력의 업무 증가분이다. 이 세 항목을 빠뜨리면 실제 운영 비용이 예산을 초과한다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">자동화 & 워크플로우</span><span class="post-date">2026. 8. 11.</span></div>
   <h1 class="post-title">OCR 도입 검토 전 반드시 짚어야 할 체크리스트</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1735825764485-93a381fd5779?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyOXx8ZG9jdW1lbnQlMjBzY2FubmluZyUyMHdvcmtmbG93JTIwYXV0b21hdGlvbiUyMGxhcHRvcHxlbnwxfDB8fHwxNzg2NDA4NTc3fDA&ixlib=rb-4.1.0&q=80&w=1080" alt="OCR 도입 검토 전 반드시 짚어야 할 체크리스트" style="width:100%;height:400px;object-fit:cover;border-radius:12px;"></figure>
@@ -161,7 +154,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <h3 style="font-size:22px;font-weight:700;color:#f1f5f9;margin:48px 0 14px;padding-top:20px;border-top:1px solid #1e293b;">다음 단계: 솔루션 비교 기준을 어떻게 세울 것인가</h3>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">도입 전 점검을 마쳤다면 다음 단계는 솔루션 간 비교 기준을 구체화하는 작업이다. 인식 정확도 외에 과금 구조, 연동 지원 범위, 유지보수 정책을 항목별로 비교하는 방법은 다음 글에서 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-246&utm_content=flywheel_consult" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-246',cta_type:'flywheel_consult',category:'자동화 & 워크플로우'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">도입 전 점검을 마쳤다면 다음 단계는 솔루션 간 비교 기준을 구체화하는 작업이다. 인식 정확도 외에 과금 구조, 연동 지원 범위, 유지보수 정책을 항목별로 비교하는 방법은 다음 글에서 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-246&utm_content=flywheel_consult" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>AI 게임 개발 방식 vs 전통 게임 제작 방식, 마케터는 무엇을 선택해야 하나 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="AI 게임 개발 방식과 전통 게임 제작 방식을 비용·기간·복잡도 기준으로 비교한다. 이커머스·학원·병원·부동산 사례를 통해 마케터가 실무에서 선택 기준을 잡는 방법을 정리했다.">
 <meta property="og:title" content="AI 게임 개발 방식 vs 전통 게임 제작 방식, 마케터는 무엇을 선택해야 하나"><meta property="og:description" content="AI 게임 개발 방식과 전통 게임 제작 방식을 비용·기간·복잡도 기준으로 비교한다. 이커머스·학원·병원·부동산 사례를 통해 마케터가 실무에서 선택 기준을 잡는 방법을 정리했다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-308.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-308.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 게임 개발 방식 vs 전통 게임 제작 방식, 마케터는 무엇을 선택해야 하나","description":"AI 게임 개발 방식과 전통 게임 제작 방식을 비용·기간·복잡도 기준으로 비교한다. 이커머스·학원·병원·부동산 사례를 통해 마케터가 실무에서 선택 기준을 잡는 방법을 정리했다.","image":"https://images.unsplash.com/photo-1504384764586-bb4cdc1707b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwzfHxBSSUyMGdhbWUlMjBkZXZlbG9wbWVudCUyMGxhcHRvcCUyMHdvcmtmbG93fGVufDF8MHx8fDE3ODc4Nzc2NjF8MA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-308.html"},"datePublished":"2026-08-28","dateModified":"2026-08-28"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 게임 개발 방식 vs 전통 게임 제작 방식, 마케터는 무엇을 선택해야 하나","description":"AI 게임 개발 방식과 전통 게임 제작 방식을 비용·기간·복잡도 기준으로 비교한다. 이커머스·학원·병원·부동산 사례를 통해 마케터가 실무에서 선택 기준을 잡는 방법을 정리했다.","image":"https://images.unsplash.com/photo-1504384764586-bb4cdc1707b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwzfHxBSSUyMGdhbWUlMjBkZXZlbG9wbWVudCUyMGxhcHRvcCUyMHdvcmtmbG93fGVufDF8MHx8fDE3ODc4Nzc2NjF8MA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-308.html"},"datePublished":"2026-08-28","dateModified":"2026-08-28"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"A 순서로 단계가 분리된다. 각 단계 사이에 커뮤니케이션 비용이 발생하고, 수정 요청이 생기면 일정이 뒤로 밀린다. 짧은 시즌 캠페인에 맞춰 4~6주 안에 결과물을 받기 어려운 경우가 많다.","acceptedAnswer":{"@type":"Answer","text":"AI 기반 방식은 프롬프트 수정과 파라미터 조정으로 시안을 빠르게 반복할 수 있다. 게임 로직의 단순한 변형, 비주얼 스타일 교체, 텍스트 현지화 작업이 내부에서 처리 가능해진다. 단, AI가 생성한 코드나 에셋의 품질 검수는 여전히 사람이 담당해야 한다. 비용 구조 전통 외주 방식은 초기 계약 비용이 크고, 추가 수정에 별도 견적이 붙는 구조다. 완성도 높은 결과물을 원할수록 비용이 선형적으로 증가한다. AI 기반 방식의 비용 구조는 다르다. 플랫폼 구독료나 API 사용량 기반 과금이 중심이 되고, 초기 투자보다 운영 비용이 지속적으로 발생한다. 소규모 캠페인에는 유리하지만, 복잡한 멀티플레이어 구조나 정밀한 물리 엔진이 필요한 프로젝트에는 한계가 명확하다."}},{"@type":"Question","name":"AI 방식으로 만든 게임 콘텐츠는 품질이 낮지 않나요?","acceptedAnswer":{"@type":"Answer","text":"품질의 기준을 어디에 두느냐에 따라 다르다. 그래픽 완성도나 물리 엔진 정밀도를 기준으로 삼으면 전통 방식이 앞선다. 그러나 마케팅 목적의 미니게임에서는 사용자 참여율, 공유 가능성, 브랜드 메시지 전달력이 더 중요한 지표다. AI 방식은 이 세 가지를 빠르게 테스트하고 수정하는 데 유리한 구조를 갖고 있다."}},{"@type":"Question","name":"내부에 개발자가 없어도 AI 방식을 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"노코드 기반 AI 게임 제작 플랫폼을 활용하면 개발자 없이도 기본적인 인터랙티브 콘텐츠를 만들 수 있다. 다만 자사몰이나 캠페인 페이지에 임베드하는 과정, 데이터 수집 설정, 외부 플랫폼 연동에서는 최소한의 기술 지원이 필요하다. 완전한 무의존은 현실적으로 어렵고, 기술 지원 범위를 미리 파악한 뒤 도입 여부를 결정하는 것이 현실적이다."}},{"@type":"Question","name":"두 방식을 혼합해서 쓰는 것이 가능한가요?","acceptedAnswer":{"@type":"Answer","text":"가능하고, 실제로 이 방식이 많이 활용된다. 예를 들어 게임의 핵심 로직과 백엔드는 전통 방식으로 구축하고, 비주얼 에셋 생성이나 텍스트 콘텐츠 현지화는 생성형 AI로 처리하는 구조다. 중요한 것은 두 방식의 경계를 명확히 정하고, 각 담당자가 어느 영역을 책임지는지를 사전에 합의하는 것이다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">AI 콘텐츠 & 프롬프트</span><span class="post-date">2026. 8. 28.</span></div>
   <h1 class="post-title">AI 게임 개발 방식 vs 전통 게임 제작 방식, 마케터는 무엇을 선택해야 하나</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1504384764586-bb4cdc1707b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwzfHxBSSUyMGdhbWUlMjBkZXZlbG9wbWVudCUyMGxhcHRvcCUyMHdvcmtmbG93fGVufDF8MHx8fDE3ODc4Nzc2NjF8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="AI 게임 개발 방식 vs 전통 게임 제작 방식, 마케터는 무엇을 선택해야 하나" style="width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px;display:block;"></figure>
@@ -154,7 +147,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">가능하고, 실제로 이 방식이 많이 활용된다. 예를 들어 게임의 핵심 로직과 백엔드는 전통 방식으로 구축하고, 비주얼 에셋 생성이나 텍스트 콘텐츠 현지화는 생성형 AI로 처리하는 구조다. 중요한 것은 두 방식의 경계를 명확히 정하고, 각 담당자가 어느 영역을 책임지는지를 사전에 합의하는 것이다.</p>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;"><em style="color:#a5b4fc;">다음 글에서는 마케터가 AI 게임 콘텐츠를 기획할 때 사용하는 프롬프트 설계 방법과 실제 기획서 구조를 다룬다.</em></p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border:1px solid #4c1d95;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">그로스 마케팅 구조에 대해 더 알고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing의 플라이휠 그로스 접근 방식을 확인해 보세요.</p><a href="https://www.reinventing.kr/?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-308&utm_content=reinventing_main" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-308',cta_type:'reinventing_main',category:'AI 콘텐츠 & 프롬프트'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#6366f1,#2563eb);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Reinventing 알아보기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;"><em style="color:#a5b4fc;">다음 글에서는 마케터가 AI 게임 콘텐츠를 기획할 때 사용하는 프롬프트 설계 방법과 실제 기획서 구조를 다룬다.</em></p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border:1px solid #4c1d95;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">그로스 마케팅 구조에 대해 더 알고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing의 플라이휠 그로스 접근 방식을 확인해 보세요.</p><a href="https://www.reinventing.kr/?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-308&utm_content=reinventing_main" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#6366f1,#2563eb);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Reinventing 알아보기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

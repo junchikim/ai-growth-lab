@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>CRM 타이밍 설계가 무너지는 이유: 고객 신호를 보고도 메시지를 놓치는 구조적 원인 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="CRM 담당자가 고객 신호를 보고도 타이밍을 놓치는 이유는 설계 구조의 문제다. 캠페인 중심 발송, 단일 트리거, 권한 분산이 만드는 타이밍 손실과 CRM 타이밍 설계 재구성 방법을 정리했다.">
 <meta property="og:title" content="CRM 타이밍 설계가 무너지는 이유: 고객 신호를 보고도 메시지를 놓치는 구조적 원인"><meta property="og:description" content="CRM 담당자가 고객 신호를 보고도 타이밍을 놓치는 이유는 설계 구조의 문제다. 캠페인 중심 발송, 단일 트리거, 권한 분산이 만드는 타이밍 손실과 CRM 타이밍 설계 재구성 방법을 정리했다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-355.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-355.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CRM 타이밍 설계가 무너지는 이유: 고객 신호를 보고도 메시지를 놓치는 구조적 원인","description":"CRM 담당자가 고객 신호를 보고도 타이밍을 놓치는 이유는 설계 구조의 문제다. 캠페인 중심 발송, 단일 트리거, 권한 분산이 만드는 타이밍 손실과 CRM 타이밍 설계 재구성 방법을 정리했다.","image":"https://images.unsplash.com/photo-1686061593213-98dad7c599b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHw5fHxjdXN0b21lciUyMGFuYWx5dGljcyUyMGRhc2hib2FyZHxlbnwxfDB8fHwxNzg5NDMwNTAxfDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-355.html"},"datePublished":"2026-09-16","dateModified":"2026-09-16"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CRM 타이밍 설계가 무너지는 이유: 고객 신호를 보고도 메시지를 놓치는 구조적 원인","description":"CRM 담당자가 고객 신호를 보고도 타이밍을 놓치는 이유는 설계 구조의 문제다. 캠페인 중심 발송, 단일 트리거, 권한 분산이 만드는 타이밍 손실과 CRM 타이밍 설계 재구성 방법을 정리했다.","image":"https://images.unsplash.com/photo-1686061593213-98dad7c599b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHw5fHxjdXN0b21lciUyMGFuYWx5dGljcyUyMGRhc2hib2FyZHxlbnwxfDB8fHwxNzg5NDMwNTAxfDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-355.html"},"datePublished":"2026-09-16","dateModified":"2026-09-16"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"CRM 자동화 도구가 있어도 타이밍을 놓치는 이유는 무엇인가","acceptedAnswer":{"@type":"Answer","text":"도구의 존재와 도구의 설계는 다른 문제다. 자동화 도구를 도입했더라도 트리거 조건이 단순하거나 고객 세그먼트 구분 없이 동일한 흐름을 적용하면 타이밍 정확도는 높아지지 않는다. 도구는 설계한 대로만 작동한다. 도구를 바꾸기 전에 트리거 조건과 고객 신호 분류 체계를 먼저 점검해야 한다."}},{"@type":"Question","name":"소규모 팀에서 복합 트리거 설계를 운영할 수 있는가","acceptedAnswer":{"@type":"Answer","text":"가능하다. 복합 트리거가 반드시 복잡한 기술 구현을 요구하지는 않는다. 시작점은 고객 신호를 두 가지 조건의 조합으로만 확장하는 것이다. 예를 들어 '페이지 방문 2회 이상 + 최근 7일 이내'처럼 기존 단일 조건에 기간 조건 하나를 추가하는 것만으로도 신호의 질이 달라진다. 대부분의 CRM 도구는 이 수준의 조건 설정을 기본 기능으로 지원한다."}},{"@type":"Question","name":"생성형 AI를 CRM 타이밍 설계에 활용할 수 있는가","acceptedAnswer":{"@type":"Answer","text":"타이밍 설계 자체는 데이터 기반 판단이기 때문에 생성형 AI가 직접 트리거 조건을 설계하지는 않는다. 그러나 각 타이밍에 맞는 메시지 초안을 빠르게 생성하거나, 고객 세그먼트별 메시지 톤을 분기하는 작업에는 활용할 수 있다. 타이밍 판단은 데이터와 설계자가, 메시지 생성은 AI가 보조하는 역할 분담이 현실적이다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">CRM & 그로스</span><span class="post-date">2026. 9. 16.</span></div>
   <h1 class="post-title">CRM 타이밍 설계가 무너지는 이유: 고객 신호를 보고도 메시지를 놓치는 구조적 원인</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1686061593213-98dad7c599b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHw5fHxjdXN0b21lciUyMGFuYWx5dGljcyUyMGRhc2hib2FyZHxlbnwxfDB8fHwxNzg5NDMwNTAxfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="CRM 타이밍 설계가 무너지는 이유: 고객 신호를 보고도 메시지를 놓치는 구조적 원인" style="width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px;display:block;"></figure>
@@ -168,7 +161,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">타이밍 설계 자체는 데이터 기반 판단이기 때문에 생성형 AI가 직접 트리거 조건을 설계하지는 않는다. 그러나 각 타이밍에 맞는 메시지 초안을 빠르게 생성하거나, 고객 세그먼트별 메시지 톤을 분기하는 작업에는 활용할 수 있다. 타이밍 판단은 데이터와 설계자가, 메시지 생성은 AI가 보조하는 역할 분담이 현실적이다.</p>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다음 글에서는 실제 CRM 타이밍 설계를 단계별로 구축하는 방법과, 업종별로 적용 가능한 트리거 템플릿을 구체적으로 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid #065f46;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">CRM을 발송 도구가 아닌 운영 시스템으로 바꾸고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#6ee7b7;line-height:1.6;">Retous는 고객의 상태를 추적하고, 행동 기반 자동화 캠페인을 설계하는 CRM 솔루션입니다.</p><a href="https://www.reinventing.kr/retous?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-355&utm_content=retous_main" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-355',cta_type:'retous_main',category:'CRM & 그로스'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#059669,#0d9488);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Retous 알아보기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다음 글에서는 실제 CRM 타이밍 설계를 단계별로 구축하는 방법과, 업종별로 적용 가능한 트리거 템플릿을 구체적으로 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid #065f46;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">CRM을 발송 도구가 아닌 운영 시스템으로 바꾸고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#6ee7b7;line-height:1.6;">Retous는 고객의 상태를 추적하고, 행동 기반 자동화 캠페인을 설계하는 CRM 솔루션입니다.</p><a href="https://www.reinventing.kr/retous?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-355&utm_content=retous_main" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#059669,#0d9488);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Retous 알아보기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

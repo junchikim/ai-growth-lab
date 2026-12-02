@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>AI분석이란 무엇인가: 마케터가 실무에서 마주치는 데이터 해석 구조 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="AI분석이란 무엇인지, 마케터가 실무에서 마주치는 기술·예측·처방 분석의 구조와 해석 방법을 업종별 사례와 함께 정리했다.">
 <meta property="og:title" content="AI분석이란 무엇인가: 마케터가 실무에서 마주치는 데이터 해석 구조"><meta property="og:description" content="AI분석이란 무엇인지, 마케터가 실무에서 마주치는 기술·예측·처방 분석의 구조와 해석 방법을 업종별 사례와 함께 정리했다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-378.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-378.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI분석이란 무엇인가: 마케터가 실무에서 마주치는 데이터 해석 구조","description":"AI분석이란 무엇인지, 마케터가 실무에서 마주치는 기술·예측·처방 분석의 구조와 해석 방법을 업종별 사례와 함께 정리했다.","image":"https://images.unsplash.com/photo-1712904321974-d3724af75e49?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyOXx8bWFya2V0aW5nJTIwYW5hbHl0aWNzJTIwZGFzaGJvYXJkJTIwbGFwdG9wJTIwZGF0YXxlbnwxfDB8fHwxNzkwMTIyNTY4fDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-378.html"},"datePublished":"2026-09-23","dateModified":"2026-09-23"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI분석이란 무엇인가: 마케터가 실무에서 마주치는 데이터 해석 구조","description":"AI분석이란 무엇인지, 마케터가 실무에서 마주치는 기술·예측·처방 분석의 구조와 해석 방법을 업종별 사례와 함께 정리했다.","image":"https://images.unsplash.com/photo-1712904321974-d3724af75e49?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyOXx8bWFya2V0aW5nJTIwYW5hbHl0aWNzJTIwZGFzaGJvYXJkJTIwbGFwdG9wJTIwZGF0YXxlbnwxfDB8fHwxNzkwMTIyNTY4fDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-378.html"},"datePublished":"2026-09-23","dateModified":"2026-09-23"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI분석과 기존 데이터 분석은 무엇이 다른가","acceptedAnswer":{"@type":"Answer","text":"기존 데이터 분석은 분석가가 가설을 세우고 데이터를 검증하는 방식으로 진행된다. AI분석은 대규모 데이터에서 사람이 미처 설정하지 못한 가설을 자동으로 탐색하고 패턴을 추출한다. 속도와 범위에서 차이가 있지만, 해석의 책임은 여전히 사람에게 있다."}},{"@type":"Question","name":"마케터가 AI분석을 시작할 때 가장 먼저 해야 할 것은 무엇인가","acceptedAnswer":{"@type":"Answer","text":"데이터 정의부터 시작해야 한다. 어떤 데이터가 어느 기간 동안 어떤 기준으로 수집되었는지를 먼저 파악하지 않으면, AI가 제안하는 패턴의 신뢰도를 판단할 수 없다. 도구를 먼저 선택하는 것보다 분석 목적과 데이터 범위를 먼저 정의하는 것이 순서다."}},{"@type":"Question","name":"AI분석 결과를 보고서나 의사결정에 활용할 때 주의할 점은 무엇인가","acceptedAnswer":{"@type":"Answer","text":"AI가 제안한 패턴과 해석을 그대로 인용하면 출처와 근거가 불분명해진다. 보고서에 활용할 때는 어떤 데이터를 기반으로 어떤 분석 방식이 적용되었는지를 명시해야 한다. 또한 AI분석 결과는 현재 시점의 데이터 패턴이므로, 시간이 지나면 재검증이 필요하다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">AI 실무 활용</span><span class="post-date">2026. 9. 23.</span></div>
   <h1 class="post-title">AI분석이란 무엇인가: 마케터가 실무에서 마주치는 데이터 해석 구조</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1712904321974-d3724af75e49?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyOXx8bWFya2V0aW5nJTIwYW5hbHl0aWNzJTIwZGFzaGJvYXJkJTIwbGFwdG9wJTIwZGF0YXxlbnwxfDB8fHwxNzkwMTIyNTY4fDA&ixlib=rb-4.1.0&q=80&w=1080" alt="AI분석이란 무엇인가: 마케터가 실무에서 마주치는 데이터 해석 구조" style="width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px;display:block;"></figure>
@@ -150,7 +143,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <h3 style="font-size:22px;font-weight:700;color:#f1f5f9;margin:48px 0 14px;padding-top:20px;border-top:1px solid #1e293b;">다음 단계: 실무 적용을 위한 준비</h3>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">AI분석의 구조를 이해했다면, 다음 단계는 자신의 업종과 데이터 환경에 맞는 분석 흐름을 설계하는 것이다. 어떤 데이터를 수집하고, 어떤 질문을 던지고, 어떤 기준으로 해석을 검증할지를 정의하는 과정이 AI분석 실무 활용의 핵심이다. 다음 글에서는 업종별 AI분석 설계 방법을 구체적인 흐름으로 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-378&utm_content=flywheel_consult" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-378',cta_type:'flywheel_consult',category:'AI 실무 활용'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">AI분석의 구조를 이해했다면, 다음 단계는 자신의 업종과 데이터 환경에 맞는 분석 흐름을 설계하는 것이다. 어떤 데이터를 수집하고, 어떤 질문을 던지고, 어떤 기준으로 해석을 검증할지를 정의하는 과정이 AI분석 실무 활용의 핵심이다. 다음 글에서는 업종별 AI분석 설계 방법을 구체적인 흐름으로 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-378&utm_content=flywheel_consult" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

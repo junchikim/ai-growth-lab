@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>CRM 이탈 감지 자동화가 작동하지 않는 진짜 원인 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="CRM 이탈 감지 자동화를 설정했는데도 캠페인이 발동되지 않는다면 툴이 아니라 설계가 문제다. 신호 정의, 파이프라인 누락, 트리거 조건의 구조적 원인과 3단계 점검 방법을 정리했다.">
 <meta property="og:title" content="CRM 이탈 감지 자동화가 작동하지 않는 진짜 원인"><meta property="og:description" content="CRM 이탈 감지 자동화를 설정했는데도 캠페인이 발동되지 않는다면 툴이 아니라 설계가 문제다. 신호 정의, 파이프라인 누락, 트리거 조건의 구조적 원인과 3단계 점검 방법을 정리했다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-250.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-250.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CRM 이탈 감지 자동화가 작동하지 않는 진짜 원인","description":"CRM 이탈 감지 자동화를 설정했는데도 캠페인이 발동되지 않는다면 툴이 아니라 설계가 문제다. 신호 정의, 파이프라인 누락, 트리거 조건의 구조적 원인과 3단계 점검 방법을 정리했다.","image":"https://images.pexels.com/photos/7013068/pexels-photo-7013068.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-250.html"},"datePublished":"2026-08-12","dateModified":"2026-08-12"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CRM 이탈 감지 자동화가 작동하지 않는 진짜 원인","description":"CRM 이탈 감지 자동화를 설정했는데도 캠페인이 발동되지 않는다면 툴이 아니라 설계가 문제다. 신호 정의, 파이프라인 누락, 트리거 조건의 구조적 원인과 3단계 점검 방법을 정리했다.","image":"https://images.pexels.com/photos/7013068/pexels-photo-7013068.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-250.html"},"datePublished":"2026-08-12","dateModified":"2026-08-12"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"이탈 트리거를 설정했는데도 발송 대상이 0명으로 나옵니다. 어디서 확인해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"트리거 조건 자체보다 필터 레이어를 먼저 확인한다. 수신 거부, 회원 등급, 태그 조건이 중복 적용되어 발송 대상을 모두 걸러내는 경우가 많다. CRM 툴의 세그먼트 미리보기 기능을 이용해 각 필터를 하나씩 제거하면서 모수 변화를 추적하면 어느 조건이 문제인지 특정할 수 있다."}},{"@type":"Question","name":"이탈 신호를 복합 조건으로 만들면 관리가 너무 복잡해지지 않나요?","acceptedAnswer":{"@type":"Answer","text":"복잡성은 조건의 수가 아니라 조건의 중첩 구조에서 온다. 조건이 3개라도 AND로 단순하게 연결되어 있으면 관리가 어렵지 않다. 반면 OR과 AND가 섞이고 예외 처리가 중첩되면 조건이 2개여도 추적이 어려워진다. 복합 조건을 설계할 때는 분기 없이 AND 연결만 사용하는 것을 기본 원칙으로 삼는다."}},{"@type":"Question","name":"이탈 감지 자동화에 AI를 활용하면 어떤 부분이 달라지나요?","acceptedAnswer":{"@type":"Answer","text":"AI는 이탈 예측 모델에서 가장 실질적인 역할을 한다. 규칙 기반 트리거는 사람이 정의한 조건만 감지하지만, AI 기반 예측 모델은 행동 패턴의 조합을 학습해 이탈 가능성이 높은 고객을 규칙 없이 식별한다. 단, 모델 출력을 그대로 트리거로 쓰면 블랙박스 오류가 발생할 수 있다. 예측 점수를 트리거의 입력값으로 사용하되, 최소한의 규칙 조건과 함께 적용하는 방식이 운영 안정성을 높인다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">CRM & 그로스</span><span class="post-date">2026. 8. 12.</span></div>
   <h1 class="post-title">CRM 이탈 감지 자동화가 작동하지 않는 진짜 원인</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.pexels.com/photos/7013068/pexels-photo-7013068.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="CRM 이탈 감지 자동화가 작동하지 않는 진짜 원인" style="width:100%;height:400px;object-fit:cover;border-radius:12px;"></figure>
@@ -150,7 +143,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <h4 style="font-size:18px;font-weight:600;color:#e2e8f0;margin:32px 0 10px;">Q. 이탈 감지 자동화에 AI를 활용하면 어떤 부분이 달라지나요?</h4>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">AI는 이탈 예측 모델에서 가장 실질적인 역할을 한다. 규칙 기반 트리거는 사람이 정의한 조건만 감지하지만, AI 기반 예측 모델은 행동 패턴의 조합을 학습해 이탈 가능성이 높은 고객을 규칙 없이 식별한다. 단, 모델 출력을 그대로 트리거로 쓰면 블랙박스 오류가 발생할 수 있다. 예측 점수를 트리거의 입력값으로 사용하되, 최소한의 규칙 조건과 함께 적용하는 방식이 운영 안정성을 높인다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid #065f46;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">CRM을 발송 도구가 아닌 운영 시스템으로 바꾸고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#6ee7b7;line-height:1.6;">Retous는 고객의 상태를 추적하고, 행동 기반 자동화 캠페인을 설계하는 CRM 솔루션입니다.</p><a href="https://www.reinventing.kr/retous?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-250&utm_content=retous_main" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-250',cta_type:'retous_main',category:'CRM & 그로스'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#059669,#0d9488);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Retous 알아보기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">AI는 이탈 예측 모델에서 가장 실질적인 역할을 한다. 규칙 기반 트리거는 사람이 정의한 조건만 감지하지만, AI 기반 예측 모델은 행동 패턴의 조합을 학습해 이탈 가능성이 높은 고객을 규칙 없이 식별한다. 단, 모델 출력을 그대로 트리거로 쓰면 블랙박스 오류가 발생할 수 있다. 예측 점수를 트리거의 입력값으로 사용하되, 최소한의 규칙 조건과 함께 적용하는 방식이 운영 안정성을 높인다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid #065f46;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">CRM을 발송 도구가 아닌 운영 시스템으로 바꾸고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#6ee7b7;line-height:1.6;">Retous는 고객의 상태를 추적하고, 행동 기반 자동화 캠페인을 설계하는 CRM 솔루션입니다.</p><a href="https://www.reinventing.kr/retous?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-250&utm_content=retous_main" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#059669,#0d9488);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Retous 알아보기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

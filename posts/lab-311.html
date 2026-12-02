@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>AI 글쓰기가 작동하는 원리: 출력이 생성되는 구조 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="AI 글쓰기 작동 구조를 토크나이징, 어텐션, 디코딩 세 단계로 풀어낸다. 자사몰·부동산·학원 등 업종별 사례로 프롬프트 설계의 실무 원리를 설명한다.">
 <meta property="og:title" content="AI 글쓰기가 작동하는 원리: 출력이 생성되는 구조"><meta property="og:description" content="AI 글쓰기 작동 구조를 토크나이징, 어텐션, 디코딩 세 단계로 풀어낸다. 자사몰·부동산·학원 등 업종별 사례로 프롬프트 설계의 실무 원리를 설명한다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-311.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-311.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 글쓰기가 작동하는 원리: 출력이 생성되는 구조","description":"AI 글쓰기 작동 구조를 토크나이징, 어텐션, 디코딩 세 단계로 풀어낸다. 자사몰·부동산·학원 등 업종별 사례로 프롬프트 설계의 실무 원리를 설명한다.","image":"https://images.unsplash.com/photo-1694444714389-7f641074dfab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxOXx8QUklMjB0ZXh0JTIwZ2VuZXJhdGlvbiUyMGxhcHRvcCUyMHdvcmtmbG93fGVufDF8MHx8fDE3ODgxMzUzNzh8MA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-311.html"},"datePublished":"2026-08-31","dateModified":"2026-08-31"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 글쓰기가 작동하는 원리: 출력이 생성되는 구조","description":"AI 글쓰기 작동 구조를 토크나이징, 어텐션, 디코딩 세 단계로 풀어낸다. 자사몰·부동산·학원 등 업종별 사례로 프롬프트 설계의 실무 원리를 설명한다.","image":"https://images.unsplash.com/photo-1694444714389-7f641074dfab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxOXx8QUklMjB0ZXh0JTIwZ2VuZXJhdGlvbiUyMGxhcHRvcCUyMHdvcmtmbG93fGVufDF8MHx8fDE3ODgxMzUzNzh8MA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-311.html"},"datePublished":"2026-08-31","dateModified":"2026-08-31"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI가 틀린 정보를 자신 있게 출력하는 이유는 무엇인가","acceptedAnswer":{"@type":"Answer","text":"모델은 정보의 사실 여부를 검증하지 않는다. 다음에 올 토큰의 확률을 계산할 뿐이다. 학습 데이터에서 특정 패턴이 자주 등장했다면, 그것이 사실이 아니더라도 높은 확률로 선택된다. 이를 할루시네이션이라 부른다. 사실 확인이 필요한 영역에서는 AI 출력을 초안으로만 사용하고 반드시 검수 단계를 별도로 설계해야 한다."}},{"@type":"Question","name":"프롬프트를 길게 쓰면 항상 더 좋은 결과가 나오는가","acceptedAnswer":{"@type":"Answer","text":"그렇지 않다. 프롬프트가 길어도 서로 모순되는 조건이 포함되어 있으면 모델은 충돌하는 신호 사이에서 임의로 하나를 선택한다. 길이보다 조건의 일관성이 중요하다. 역할, 독자, 톤, 길이, 목적 다섯 가지를 명확하고 일관되게 설정하는 것이 출력 품질을 높이는 실질적인 기준이다."}},{"@type":"Question","name":"같은 프롬프트를 반복 입력해도 결과가 달라지는 것을 막을 수 있는가","acceptedAnswer":{"@type":"Answer","text":"완전히 막기는 어렵다. 확률적 샘플링 자체가 생성 구조에 내재되어 있기 때문이다. 다만 온도 설정을 낮추거나 출력 형식을 구체적으로 지정하면 변동 폭을 줄일 수 있다. 실무에서는 출력 결과를 여러 번 생성한 뒤 가장 적합한 것을 선택하는 방식이 현실적인 대안이다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">AI 실무 활용</span><span class="post-date">2026. 8. 31.</span></div>
   <h1 class="post-title">AI 글쓰기가 작동하는 원리: 출력이 생성되는 구조</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1694444714389-7f641074dfab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxOXx8QUklMjB0ZXh0JTIwZ2VuZXJhdGlvbiUyMGxhcHRvcCUyMHdvcmtmbG93fGVufDF8MHx8fDE3ODgxMzUzNzh8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="AI 글쓰기가 작동하는 원리: 출력이 생성되는 구조" style="width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px;display:block;"></figure>
@@ -148,7 +141,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <h4 style="font-size:18px;font-weight:600;color:#e2e8f0;margin:32px 0 10px;">Q. 같은 프롬프트를 반복 입력해도 결과가 달라지는 것을 막을 수 있는가</h4>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">완전히 막기는 어렵다. 확률적 샘플링 자체가 생성 구조에 내재되어 있기 때문이다. 다만 온도 설정을 낮추거나 출력 형식을 구체적으로 지정하면 변동 폭을 줄일 수 있다. 실무에서는 출력 결과를 여러 번 생성한 뒤 가장 적합한 것을 선택하는 방식이 현실적인 대안이다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-311&utm_content=flywheel_consult" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-311',cta_type:'flywheel_consult',category:'AI 실무 활용'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">완전히 막기는 어렵다. 확률적 샘플링 자체가 생성 구조에 내재되어 있기 때문이다. 다만 온도 설정을 낮추거나 출력 형식을 구체적으로 지정하면 변동 폭을 줄일 수 있다. 실무에서는 출력 결과를 여러 번 생성한 뒤 가장 적합한 것을 선택하는 방식이 현실적인 대안이다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-311&utm_content=flywheel_consult" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>웹크롤링을 다시 설계하는 4가지 데이터 수집 원칙 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="웹크롤링 데이터 수집의 실패 원인은 도구가 아니라 설계에 있다. 수집 목적 정의부터 이상 탐지 구조까지, 실제 활용 가능한 데이터를 만드는 4가지 원칙을 업종별 사례와">
 <meta property="og:title" content="웹크롤링을 다시 설계하는 4가지 데이터 수집 원칙"><meta property="og:description" content="웹크롤링 데이터 수집의 실패 원인은 도구가 아니라 설계에 있다. 수집 목적 정의부터 이상 탐지 구조까지, 실제 활용 가능한 데이터를 만드는 4가지 원칙을 업종별 사례와">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-317.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-317.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"웹크롤링을 다시 설계하는 4가지 데이터 수집 원칙","description":"웹크롤링 데이터 수집의 실패 원인은 도구가 아니라 설계에 있다. 수집 목적 정의부터 이상 탐지 구조까지, 실제 활용 가능한 데이터를 만드는 4가지 원칙을 업종별 사례와","image":"https://images.unsplash.com/photo-1570717173024-ec8081c8f8e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwzfHx3ZWIlMjBkYXRhJTIwYXV0b21hdGlvbiUyMHdvcmtmbG93JTIwbGFwdG9wfGVufDF8MHx8fDE3ODgyMjI5OTN8MA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-317.html"},"datePublished":"2026-09-01","dateModified":"2026-09-01"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"웹크롤링을 다시 설계하는 4가지 데이터 수집 원칙","description":"웹크롤링 데이터 수집의 실패 원인은 도구가 아니라 설계에 있다. 수집 목적 정의부터 이상 탐지 구조까지, 실제 활용 가능한 데이터를 만드는 4가지 원칙을 업종별 사례와","image":"https://images.unsplash.com/photo-1570717173024-ec8081c8f8e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwzfHx3ZWIlMjBkYXRhJTIwYXV0b21hdGlvbiUyMHdvcmtmbG93JTIwbGFwdG9wfGVufDF8MHx8fDE3ODgyMjI5OTN8MA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-317.html"},"datePublished":"2026-09-01","dateModified":"2026-09-01"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"웹크롤링을 시작하기 전에 반드시 확인해야 할 법적 기준이 있나요?","acceptedAnswer":{"@type":"Answer","text":"수집 대상 사이트의 robots.txt 파일을 먼저 확인한다. robots.txt는 크롤링 허용 범위를 명시한 파일로, 비허용 경로를 수집하면 서비스 이용 약관 위반이 될 수 있다. 또한 수집 데이터에 개인정보가 포함되는 경우 개인정보 보호법 적용 여부를 별도로 검토해야 한다. 공개된 데이터라도 수집 방식과 활용 목적에 따라 법적 판단이 달라질 수 있으므로, 대규모 수집 전에는 법률 검토를 거치는 것이 원칙이다."}},{"@type":"Question","name":"크롤러가 자주 차단되는 경우 어떻게 대응하나요?","acceptedAnswer":{"@type":"Answer","text":"차단의 주요 원인은 짧은 간격의 반복 요청과 비정상적인 요청 헤더다. 요청 간격을 늘리고, 브라우저와 유사한 헤더를 사용하는 것이 기본 대응이다. 구조적으로는 수집 주기 자체를 데이터 변화 속도에 맞게 늘리는 것이 가장 근본적인 해결책이다. 일부 사이트는 공식 API를 제공하므로, 크롤링 전에 API 제공 여부를 먼저 확인하는 것이 우선이다."}},{"@type":"Question","name":"수집한 데이터를 생성형 AI에 입력할 때 주의할 점은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"생성형 AI에 입력하는 데이터는 정제 수준이 높을수록 출력 품질이 올라간다. 중복 제거, 빈 값 처리, 형식 통일이 선행되어야 한다. 또한 수집 시각이 명시되지 않은 데이터는 AI가 최신 정보로 오해할 수 있으므로, 수집 시각 필드를 반드시 포함해 입력 데이터의 시점을 명확히 해야 한다. 개인정보가 포함된 데이터를 외부 AI 서비스에 입력할 경우 별도의 마스킹 처리가 필요하다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">자동화 & 워크플로우</span><span class="post-date">2026. 9. 1.</span></div>
   <h1 class="post-title">웹크롤링을 다시 설계하는 4가지 데이터 수집 원칙</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1570717173024-ec8081c8f8e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwzfHx3ZWIlMjBkYXRhJTIwYXV0b21hdGlvbiUyMHdvcmtmbG93JTIwbGFwdG9wfGVufDF8MHx8fDE3ODgyMjI5OTN8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="웹크롤링을 다시 설계하는 4가지 데이터 수집 원칙" style="width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px;display:block;"></figure>
@@ -152,7 +145,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <h4 style="font-size:18px;font-weight:600;color:#e2e8f0;margin:32px 0 10px;">Q. 수집한 데이터를 생성형 AI에 입력할 때 주의할 점은 무엇인가요?</h4>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">생성형 AI에 입력하는 데이터는 정제 수준이 높을수록 출력 품질이 올라간다. 중복 제거, 빈 값 처리, 형식 통일이 선행되어야 한다. 또한 수집 시각이 명시되지 않은 데이터는 AI가 최신 정보로 오해할 수 있으므로, 수집 시각 필드를 반드시 포함해 입력 데이터의 시점을 명확히 해야 한다. 개인정보가 포함된 데이터를 외부 AI 서비스에 입력할 경우 별도의 마스킹 처리가 필요하다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-317&utm_content=flywheel_consult" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-317',cta_type:'flywheel_consult',category:'자동화 & 워크플로우'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">생성형 AI에 입력하는 데이터는 정제 수준이 높을수록 출력 품질이 올라간다. 중복 제거, 빈 값 처리, 형식 통일이 선행되어야 한다. 또한 수집 시각이 명시되지 않은 데이터는 AI가 최신 정보로 오해할 수 있으므로, 수집 시각 필드를 반드시 포함해 입력 데이터의 시점을 명확히 해야 한다. 개인정보가 포함된 데이터를 외부 AI 서비스에 입력할 경우 별도의 마스킹 처리가 필요하다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-317&utm_content=flywheel_consult" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

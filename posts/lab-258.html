@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>AI 영상 만들기 실무에서 반복 실패하는 팀이 놓친 4가지 구조 설계 원칙 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="AI 영상 만들기 실무에서 반복해도 결과물이 개선되지 않는 이유는 도구가 아니라 구조에 있다. 목적 정의, 스크립트 레이어 분리, 시각 연출 제약, 편집 기준 수치화 4가지 원칙을 업종별 사례와 함께 정리했다.">
 <meta property="og:title" content="AI 영상 만들기 실무에서 반복 실패하는 팀이 놓친 4가지 구조 설계 원칙"><meta property="og:description" content="AI 영상 만들기 실무에서 반복해도 결과물이 개선되지 않는 이유는 도구가 아니라 구조에 있다. 목적 정의, 스크립트 레이어 분리, 시각 연출 제약, 편집 기준 수치화 4가지 원칙을 업종별 사례와 함께 정리했다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-258.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-258.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 영상 만들기 실무에서 반복 실패하는 팀이 놓친 4가지 구조 설계 원칙","description":"AI 영상 만들기 실무에서 반복해도 결과물이 개선되지 않는 이유는 도구가 아니라 구조에 있다. 목적 정의, 스크립트 레이어 분리, 시각 연출 제약, 편집 기준 수치화 4가지 원칙을 업종별 사례와 함께 정리했다.","image":"https://images.unsplash.com/photo-1744948961024-66baaafbb5dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHw4fHx2aWRlbyUyMHByb2R1Y3Rpb24lMjB3b3JrZmxvdyUyMGxhcHRvcCUyMHNjcmVlbnxlbnwxfDB8fHwxNzg2NTgxNjY2fDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-258.html"},"datePublished":"2026-08-13","dateModified":"2026-08-13"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 영상 만들기 실무에서 반복 실패하는 팀이 놓친 4가지 구조 설계 원칙","description":"AI 영상 만들기 실무에서 반복해도 결과물이 개선되지 않는 이유는 도구가 아니라 구조에 있다. 목적 정의, 스크립트 레이어 분리, 시각 연출 제약, 편집 기준 수치화 4가지 원칙을 업종별 사례와 함께 정리했다.","image":"https://images.unsplash.com/photo-1744948961024-66baaafbb5dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHw4fHx2aWRlbyUyMHByb2R1Y3Rpb24lMjB3b3JrZmxvdyUyMGxhcHRvcCUyMHNjcmVlbnxlbnwxfDB8fHwxNzg2NTgxNjY2fDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-258.html"},"datePublished":"2026-08-13","dateModified":"2026-08-13"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI 영상 만들기에서 스크립트 레이어를 분리하면 작업 시간이 더 걸리지 않나요?","acceptedAnswer":{"@type":"Answer","text":"초기에는 구조를 설계하는 시간이 추가된다. 그러나 레이어 없이 작업하면 AI 결과물을 수정하는 횟수가 늘어난다. 수정 과정에서 소요되는 시간이 구조 설계 시간보다 길어지는 경우가 많다. 레이어 분리는 수정 횟수를 줄이는 방식으로 전체 작업 시간에 영향을 준다."}},{"@type":"Question","name":"시각 연출 지시에 제약 조건을 너무 많이 넣으면 AI가 창의적인 결과를 내지 못하지 않나요?","acceptedAnswer":{"@type":"Answer","text":"제약 조건은 창의성을 막는 것이 아니라 방향을 고정하는 것이다. 방향이 없는 상태에서 AI가 내놓는 결과는 창의적이라기보다 임의적이다. 브랜드 맥락과 무관한 임의성은 실무에서 쓸 수 없다. 제약 조건 안에서 AI가 선택하는 세부 요소에 창의성이 발휘될 여지는 충분히 남는다."}},{"@type":"Question","name":"편집 기준을 수치로 고정하면 영상마다 다른 맥락을 반영하기 어렵지 않나요?","acceptedAnswer":{"@type":"Answer","text":"수치 기준은 기본값이지 절대값이 아니다. 목적별로 15초, 30초, 60초 버전을 미리 정의해두고, 각 버전 안에서 장면 수와 전환 간격을 조정하는 방식으로 운용한다. 기준이 있어야 예외를 만들 때도 어디서 얼마나 벗어났는지를 팀이 공유할 수 있다. 기준 없이 매번 판단하면 예외와 기본을 구분하는 것 자체가 불가능해진다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">AI 콘텐츠 & 프롬프트</span><span class="post-date">2026. 8. 13.</span></div>
   <h1 class="post-title">AI 영상 만들기 실무에서 반복 실패하는 팀이 놓친 4가지 구조 설계 원칙</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1744948961024-66baaafbb5dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHw4fHx2aWRlbyUyMHByb2R1Y3Rpb24lMjB3b3JrZmxvdyUyMGxhcHRvcCUyMHNjcmVlbnxlbnwxfDB8fHwxNzg2NTgxNjY2fDA&ixlib=rb-4.1.0&q=80&w=1080" alt="AI 영상 만들기 실무에서 반복 실패하는 팀이 놓친 4가지 구조 설계 원칙" style="width:100%;height:400px;object-fit:cover;border-radius:12px;"></figure>
@@ -171,7 +164,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <h4 style="font-size:18px;font-weight:600;color:#e2e8f0;margin:32px 0 10px;">Q. 편집 기준을 수치로 고정하면 영상마다 다른 맥락을 반영하기 어렵지 않나요?</h4>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">수치 기준은 기본값이지 절대값이 아니다. 목적별로 15초, 30초, 60초 버전을 미리 정의해두고, 각 버전 안에서 장면 수와 전환 간격을 조정하는 방식으로 운용한다. 기준이 있어야 예외를 만들 때도 어디서 얼마나 벗어났는지를 팀이 공유할 수 있다. 기준 없이 매번 판단하면 예외와 기본을 구분하는 것 자체가 불가능해진다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border:1px solid #4c1d95;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">그로스 마케팅 구조에 대해 더 알고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing의 플라이휠 그로스 접근 방식을 확인해 보세요.</p><a href="https://www.reinventing.kr/?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-258&utm_content=reinventing_main" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-258',cta_type:'reinventing_main',category:'AI 콘텐츠 & 프롬프트'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#6366f1,#2563eb);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Reinventing 알아보기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">수치 기준은 기본값이지 절대값이 아니다. 목적별로 15초, 30초, 60초 버전을 미리 정의해두고, 각 버전 안에서 장면 수와 전환 간격을 조정하는 방식으로 운용한다. 기준이 있어야 예외를 만들 때도 어디서 얼마나 벗어났는지를 팀이 공유할 수 있다. 기준 없이 매번 판단하면 예외와 기본을 구분하는 것 자체가 불가능해진다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border:1px solid #4c1d95;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">그로스 마케팅 구조에 대해 더 알고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing의 플라이휠 그로스 접근 방식을 확인해 보세요.</p><a href="https://www.reinventing.kr/?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-258&utm_content=reinventing_main" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#6366f1,#2563eb);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Reinventing 알아보기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

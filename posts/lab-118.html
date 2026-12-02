@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>AI 프롬프트 재사용률이 실무에서 떨어지는 3가지 이유 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="AI 프롬프트를 고도화할수록 실무 재사용률이 오히려 떨어지는 이유를 3가지 구조적 원인으로 분석한다. 맥락 의존성, 저장 구조 문제, 팀 학습 단절을 중심으로 실질적 개선 기준을 제시한다.">
 <meta property="og:title" content="AI 프롬프트 재사용률이 실무에서 떨어지는 3가지 이유"><meta property="og:description" content="AI 프롬프트를 고도화할수록 실무 재사용률이 오히려 떨어지는 이유를 3가지 구조적 원인으로 분석한다. 맥락 의존성, 저장 구조 문제, 팀 학습 단절을 중심으로 실질적 개선 기준을 제시한다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-118.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-118.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 프롬프트 재사용률이 실무에서 떨어지는 3가지 이유","description":"AI 프롬프트를 고도화할수록 실무 재사용률이 오히려 떨어지는 이유를 3가지 구조적 원인으로 분석한다. 맥락 의존성, 저장 구조 문제, 팀 학습 단절을 중심으로 실질적 개선 기준을 제시한다.","image":"https://images.unsplash.com/photo-1650661926447-9efb2610f64c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxNXx8QUklMjBwcm9tcHQlMjB3b3JrZmxvdyUyMGxhcHRvcCUyMGRlc2t8ZW58MXwwfHx8MTc4MjY5MzY1MHww&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-118.html"},"datePublished":"2026-06-29","dateModified":"2026-06-29"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 프롬프트 재사용률이 실무에서 떨어지는 3가지 이유","description":"AI 프롬프트를 고도화할수록 실무 재사용률이 오히려 떨어지는 이유를 3가지 구조적 원인으로 분석한다. 맥락 의존성, 저장 구조 문제, 팀 학습 단절을 중심으로 실질적 개선 기준을 제시한다.","image":"https://images.unsplash.com/photo-1650661926447-9efb2610f64c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxNXx8QUklMjBwcm9tcHQlMjB3b3JrZmxvdyUyMGxhcHRvcCUyMGRlc2t8ZW58MXwwfHx8MTc4MjY5MzY1MHww&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-118.html"},"datePublished":"2026-06-29","dateModified":"2026-06-29"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"프롬프트를 단순하게 유지하면 결과물 품질이 떨어지지 않나요?","acceptedAnswer":{"@type":"Answer","text":"단순한 프롬프트가 낮은 품질을 의미하지는 않는다. 핵심 조건과 선택적 조건을 분리하면 기본 프롬프트는 간결하게 유지하면서도 필요할 때 조건을 추가할 수 있다. 모든 조건을 하나의 프롬프트에 넣는 방식 대신, 기본 프롬프트와 상황별 추가 모듈을 분리하는 모듈형 설계가 품질과 재사용성을 동시에 확보하는 구조다."}},{"@type":"Question","name":"프롬프트 버전 관리는 어떤 단위로 해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"LLM 모델 업데이트 시점, 업무 프로세스 변경 시점, 출력 결과물에 대한 피드백이 3건 이상 누적된 시점을 기준으로 버전을 갱신하는 것이 현실적이다. 날짜 기반 버전 관리보다 '트리거 기반 버전 관리'가 실무에서 유지되기 쉽다."}},{"@type":"Question","name":"팀원들이 프롬프트를 직접 수정하도록 유도하려면 어떻게 해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"프롬프트 내부에 수정 가능한 변수 구간을 명시적으로 표시하는 방법이 진입 장벽을 낮춘다. 예를 들어 [독자 설정: 여기에 타깃 독자를 입력] 처럼 교체 가능한 슬롯을 표기해 두면, 전체 구조를 이해하지 않아도 자신의 상황에 맞게 조정할 수 있다. 수정 범위를 명확히 정해 주는 것이 팀 전체의 프롬프트 활용 역량을 점진적으로 높인다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">AI 콘텐츠 & 프롬프트</span><span class="post-date">2026. 6. 29.</span></div>
   <h1 class="post-title">AI 프롬프트 재사용률이 실무에서 떨어지는 3가지 이유</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1650661926447-9efb2610f64c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxNXx8QUklMjBwcm9tcHQlMjB3b3JrZmxvdyUyMGxhcHRvcCUyMGRlc2t8ZW58MXwwfHx8MTc4MjY5MzY1MHww&ixlib=rb-4.1.0&q=80&w=1080" alt="AI 프롬프트 재사용률이 실무에서 떨어지는 3가지 이유" style="width:100%;height:400px;object-fit:cover;border-radius:12px;"></figure>
@@ -134,7 +127,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">프롬프트 내부에 수정 가능한 변수 구간을 명시적으로 표시하는 방법이 진입 장벽을 낮춘다. 예를 들어 <code style="background:#1e293b;color:#a5b4fc;padding:2px 7px;border-radius:4px;font-size:14px;">[독자 설정: 여기에 타깃 독자를 입력]</code>처럼 교체 가능한 슬롯을 표기해 두면, 전체 구조를 이해하지 않아도 자신의 상황에 맞게 조정할 수 있다. 수정 범위를 명확히 정해 주는 것이 팀 전체의 프롬프트 활용 역량을 점진적으로 높인다.</p>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다음 글에서는 실무 재사용률을 높이는 모듈형 프롬프트 설계 방법을 구체적인 구조와 함께 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border:1px solid #4c1d95;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">그로스 마케팅 구조에 대해 더 알고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing의 플라이휠 그로스 접근 방식을 확인해 보세요.</p><a href="https://www.reinventing.kr/?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-118&utm_content=reinventing_main" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-118',cta_type:'reinventing_main',category:'AI 콘텐츠 & 프롬프트'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#6366f1,#2563eb);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Reinventing 알아보기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다음 글에서는 실무 재사용률을 높이는 모듈형 프롬프트 설계 방법을 구체적인 구조와 함께 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border:1px solid #4c1d95;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">그로스 마케팅 구조에 대해 더 알고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing의 플라이휠 그로스 접근 방식을 확인해 보세요.</p><a href="https://www.reinventing.kr/?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-118&utm_content=reinventing_main" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#6366f1,#2563eb);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Reinventing 알아보기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

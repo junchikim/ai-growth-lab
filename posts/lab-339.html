@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>AI 요약 품질 유형 4가지와 실무 판단 기준 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="AI 요약 결과물을 충실 요약·압축 편향·생성 오염·구조 붕괴 4가지 유형으로 분류하고, 업무 목적과 업종별로 실무 판단 기준을 제시한다.">
 <meta property="og:title" content="AI 요약 품질 유형 4가지와 실무 판단 기준"><meta property="og:description" content="AI 요약 결과물을 충실 요약·압축 편향·생성 오염·구조 붕괴 4가지 유형으로 분류하고, 업무 목적과 업종별로 실무 판단 기준을 제시한다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-339.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-339.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 요약 품질 유형 4가지와 실무 판단 기준","description":"AI 요약 결과물을 충실 요약·압축 편향·생성 오염·구조 붕괴 4가지 유형으로 분류하고, 업무 목적과 업종별로 실무 판단 기준을 제시한다.","image":"https://images.unsplash.com/photo-1632152053988-e94d3d77829b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxMnx8QUklMjBkb2N1bWVudCUyMHN1bW1hcnklMjBsYXB0b3AlMjB3b3JrZmxvd3xlbnwxfDB8fHwxNzg4ODI2NTkxfDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-339.html"},"datePublished":"2026-09-08","dateModified":"2026-09-08"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 요약 품질 유형 4가지와 실무 판단 기준","description":"AI 요약 결과물을 충실 요약·압축 편향·생성 오염·구조 붕괴 4가지 유형으로 분류하고, 업무 목적과 업종별로 실무 판단 기준을 제시한다.","image":"https://images.unsplash.com/photo-1632152053988-e94d3d77829b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxMnx8QUklMjBkb2N1bWVudCUyMHN1bW1hcnklMjBsYXB0b3AlMjB3b3JrZmxvd3xlbnwxfDB8fHwxNzg4ODI2NTkxfDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-339.html"},"datePublished":"2026-09-08","dateModified":"2026-09-08"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI 요약이 충실 요약인지 확인하는 가장 빠른 방법은 무엇인가","acceptedAnswer":{"@type":"Answer","text":"원문의 결론 문장과 핵심 수치를 요약에서 찾는 것이 가장 빠르다. 결론이 요약에 명시되어 있고, 원문에 있는 수치가 동일하게 반영되어 있다면 충실 요약에 해당할 가능성이 높다. 단, 이 방법만으로는 생성 오염을 걸러낼 수 없으므로 고유명사와 조건 항목은 별도로 대조한다."}},{"@type":"Question","name":"생성 오염 요약은 프롬프트를 수정하면 줄일 수 있는가","acceptedAnswer":{"@type":"Answer","text":"줄일 수 있다. \"원문에 명시된 내용만 포함하고 추론하지 말 것\"이라는 지시를 프롬프트에 포함하면 생성 오염 빈도가 낮아지는 경향이 있다. 다만 완전히 제거되지는 않으므로 수치·조건 항목의 원문 대조 절차는 유지해야 한다."}},{"@type":"Question","name":"내부 문서 요약과 외부 발송 문서 요약의 검토 기준을 다르게 적용해도 되는가","acceptedAnswer":{"@type":"Answer","text":"다르게 적용하는 것이 현실적이다. 내부 브리핑용이라면 담당자가 원문을 알고 있다는 전제 하에 압축 편향 요약도 수용 가능하다. 외부 발송 문서는 수신자가 원문을 확인할 수 없으므로 충실 요약 기준을 적용하고, 생성 오염 점검을 의무화한다. 기준의 차이를 팀 내 문서로 명시해두면 검토 판단을 개인에게 맡기지 않아도 된다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">AI 실무 활용</span><span class="post-date">2026. 9. 8.</span></div>
   <h1 class="post-title">AI 요약 품질 유형 4가지와 실무 판단 기준</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1632152053988-e94d3d77829b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxMnx8QUklMjBkb2N1bWVudCUyMHN1bW1hcnklMjBsYXB0b3AlMjB3b3JrZmxvd3xlbnwxfDB8fHwxNzg4ODI2NTkxfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="AI 요약 품질 유형 4가지와 실무 판단 기준" style="width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px;display:block;"></figure>
@@ -162,7 +155,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <h4 style="font-size:18px;font-weight:600;color:#e2e8f0;margin:32px 0 10px;">Q. 내부 문서 요약과 외부 발송 문서 요약의 검토 기준을 다르게 적용해도 되는가</h4>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다르게 적용하는 것이 현실적이다. 내부 브리핑용이라면 담당자가 원문을 알고 있다는 전제 하에 압축 편향 요약도 수용 가능하다. 외부 발송 문서는 수신자가 원문을 확인할 수 없으므로 충실 요약 기준을 적용하고, 생성 오염 점검을 의무화한다. 기준의 차이를 팀 내 문서로 명시해두면 검토 판단을 개인에게 맡기지 않아도 된다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-339&utm_content=flywheel_consult" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-339',cta_type:'flywheel_consult',category:'AI 실무 활용'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다르게 적용하는 것이 현실적이다. 내부 브리핑용이라면 담당자가 원문을 알고 있다는 전제 하에 압축 편향 요약도 수용 가능하다. 외부 발송 문서는 수신자가 원문을 확인할 수 없으므로 충실 요약 기준을 적용하고, 생성 오염 점검을 의무화한다. 기준의 차이를 팀 내 문서로 명시해두면 검토 판단을 개인에게 맡기지 않아도 된다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-339&utm_content=flywheel_consult" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

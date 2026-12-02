@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>SK CRM을 처음 도입하는 팀이 반드시 다시 설계해야 할 5가지 데이터 연결 원칙 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="SK CRM 도입 초기에 반드시 설계해야 할 데이터 연결 원칙 5가지를 정리했다. 고객 식별자 통합부터 발송 결과 피드백 루프까지, 업종별 사례와 함께 구체적인 설계 기준을 안내한다.">
 <meta property="og:title" content="SK CRM을 처음 도입하는 팀이 반드시 다시 설계해야 할 5가지 데이터 연결 원칙"><meta property="og:description" content="SK CRM 도입 초기에 반드시 설계해야 할 데이터 연결 원칙 5가지를 정리했다. 고객 식별자 통합부터 발송 결과 피드백 루프까지, 업종별 사례와 함께 구체적인 설계 기준을 안내한다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-221.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-221.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"SK CRM을 처음 도입하는 팀이 반드시 다시 설계해야 할 5가지 데이터 연결 원칙","description":"SK CRM 도입 초기에 반드시 설계해야 할 데이터 연결 원칙 5가지를 정리했다. 고객 식별자 통합부터 발송 결과 피드백 루프까지, 업종별 사례와 함께 구체적인 설계 기준을 안내한다.","image":"https://images.unsplash.com/photo-1757405991880-184858b0af19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxfHxDUk0lMjBkYXNoYm9hcmQlMjBkYXRhJTIwaW50ZWdyYXRpb24lMjBsYXB0b3B8ZW58MXwwfHx8MTc4NTgwMTcwNHww&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-221.html"},"datePublished":"2026-08-04","dateModified":"2026-08-04"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"SK CRM을 처음 도입하는 팀이 반드시 다시 설계해야 할 5가지 데이터 연결 원칙","description":"SK CRM 도입 초기에 반드시 설계해야 할 데이터 연결 원칙 5가지를 정리했다. 고객 식별자 통합부터 발송 결과 피드백 루프까지, 업종별 사례와 함께 구체적인 설계 기준을 안내한다.","image":"https://images.unsplash.com/photo-1757405991880-184858b0af19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxfHxDUk0lMjBkYXNoYm9hcmQlMjBkYXRhJTIwaW50ZWdyYXRpb24lMjBsYXB0b3B8ZW58MXwwfHx8MTc4NTgwMTcwNHww&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-221.html"},"datePublished":"2026-08-04","dateModified":"2026-08-04"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"SK CRM 도입 전에 반드시 준비해야 할 데이터는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"고객 식별자(전화번호, 회원 ID 등), 수신 동의 정보(채널별), 최근 행동 이력(구매, 방문, 상담 등) 세 가지가 기본이다. 이 중 수신 동의 데이터는 법적 요건이므로 가장 먼저 정비해야 하며, 채널별 동의 여부와 동의 일시를 구분해 저장하는 구조가 필요하다."}},{"@type":"Question","name":"기존에 엑셀로 관리하던 고객 데이터를 SK CRM에 그대로 올려도 되나요?","acceptedAnswer":{"@type":"Answer","text":"올릴 수는 있지만, 그 전에 데이터 정합성 검토가 선행되어야 한다. 중복 고객 여부, 수신 동의 근거 확인, 식별자 통일 여부를 점검하지 않고 일괄 업로드하면 잘못된 대상에게 메시지가 발송될 수 있다. 특히 수신 동의 없는 고객이 포함된 경우 법적 문제로 이어진다."}},{"@type":"Question","name":"소규모 팀도 데이터 연결 설계를 직접 해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"팀 규모와 무관하게 설계는 필요하다. 다만 소규모 팀이라면 처음부터 복잡한 구조를 만들 필요는 없다. 고객 식별자 단일화와 수신 동의 채널 구분, 이 두 가지만 먼저 정리해도 기본적인 자동화 운영이 가능해진다. 나머지 원칙은 운영하면서 순차적으로 추가할 수 있다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">CRM & 그로스</span><span class="post-date">2026. 8. 4.</span></div>
   <h1 class="post-title">SK CRM을 처음 도입하는 팀이 반드시 다시 설계해야 할 5가지 데이터 연결 원칙</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1757405991880-184858b0af19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxfHxDUk0lMjBkYXNoYm9hcmQlMjBkYXRhJTIwaW50ZWdyYXRpb24lMjBsYXB0b3B8ZW58MXwwfHx8MTc4NTgwMTcwNHww&ixlib=rb-4.1.0&q=80&w=1080" alt="SK CRM을 처음 도입하는 팀이 반드시 다시 설계해야 할 5가지 데이터 연결 원칙" style="width:100%;height:400px;object-fit:cover;border-radius:12px;"></figure>
@@ -142,7 +135,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <h4 style="font-size:18px;font-weight:600;color:#e2e8f0;margin:32px 0 10px;">Q. 소규모 팀도 데이터 연결 설계를 직접 해야 하나요?</h4>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">팀 규모와 무관하게 설계는 필요하다. 다만 소규모 팀이라면 처음부터 복잡한 구조를 만들 필요는 없다. 고객 식별자 단일화와 수신 동의 채널 구분, 이 두 가지만 먼저 정리해도 기본적인 자동화 운영이 가능해진다. 나머지 원칙은 운영하면서 순차적으로 추가할 수 있다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid #065f46;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">CRM을 발송 도구가 아닌 운영 시스템으로 바꾸고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#6ee7b7;line-height:1.6;">Retous는 고객의 상태를 추적하고, 행동 기반 자동화 캠페인을 설계하는 CRM 솔루션입니다.</p><a href="https://www.reinventing.kr/retous?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-221&utm_content=retous_main" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-221',cta_type:'retous_main',category:'CRM & 그로스'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#059669,#0d9488);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Retous 알아보기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">팀 규모와 무관하게 설계는 필요하다. 다만 소규모 팀이라면 처음부터 복잡한 구조를 만들 필요는 없다. 고객 식별자 단일화와 수신 동의 채널 구분, 이 두 가지만 먼저 정리해도 기본적인 자동화 운영이 가능해진다. 나머지 원칙은 운영하면서 순차적으로 추가할 수 있다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid #065f46;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">CRM을 발송 도구가 아닌 운영 시스템으로 바꾸고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#6ee7b7;line-height:1.6;">Retous는 고객의 상태를 추적하고, 행동 기반 자동화 캠페인을 설계하는 CRM 솔루션입니다.</p><a href="https://www.reinventing.kr/retous?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-221&utm_content=retous_main" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#059669,#0d9488);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Retous 알아보기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

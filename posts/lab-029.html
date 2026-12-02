@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>AI 프롬프트 마케팅, 설계 방식이 결과물의 수준을 가른다 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="AI 프롬프트 마케팅에서 결과물 품질을 결정하는 것은 도구가 아니라 프롬프트 설계 방식이다. RCSF 구조와 업종별 사례로 재현 가능한 마케팅 콘텐츠 생산 방법을 설명한다.">
 <meta property="og:title" content="AI 프롬프트 마케팅, 설계 방식이 결과물의 수준을 가른다"><meta property="og:description" content="AI 프롬프트 마케팅에서 결과물 품질을 결정하는 것은 도구가 아니라 프롬프트 설계 방식이다. RCSF 구조와 업종별 사례로 재현 가능한 마케팅 콘텐츠 생산 방법을 설명한다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-029.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-029.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 프롬프트 마케팅, 설계 방식이 결과물의 수준을 가른다","description":"AI 프롬프트 마케팅에서 결과물 품질을 결정하는 것은 도구가 아니라 프롬프트 설계 방식이다. RCSF 구조와 업종별 사례로 재현 가능한 마케팅 콘텐츠 생산 방법을 설명한다.","image":"https://images.unsplash.com/photo-1518734549841-b417d28c22aa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyM3x8bWFya2V0aW5nJTIwYW5hbHl0aWNzJTIwZGFzaGJvYXJkfGVufDF8MHx8fDE3Nzk5Mjg4NTR8MA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-029.html"},"datePublished":"2026-05-28","dateModified":"2026-05-28"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 프롬프트 마케팅, 설계 방식이 결과물의 수준을 가른다","description":"AI 프롬프트 마케팅에서 결과물 품질을 결정하는 것은 도구가 아니라 프롬프트 설계 방식이다. RCSF 구조와 업종별 사례로 재현 가능한 마케팅 콘텐츠 생산 방법을 설명한다.","image":"https://images.unsplash.com/photo-1518734549841-b417d28c22aa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyM3x8bWFya2V0aW5nJTIwYW5hbHl0aWNzJTIwZGFzaGJvYXJkfGVufDF8MHx8fDE3Nzk5Mjg4NTR8MA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-029.html"},"datePublished":"2026-05-28","dateModified":"2026-05-28"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"프롬프트를 길게 쓰면 AI 결과물이 항상 좋아지나요?","acceptedAnswer":{"@type":"Answer","text":"길이 자체는 품질과 비례하지 않는다. 불필요한 설명이 길어지면 오히려 핵심 조건이 희석된다. 프롬프트의 밀도, 즉 각 문장이 출력 조건에 얼마나 직결되는지가 기준이다. 100자짜리 정밀한 프롬프트가 500자짜리 산만한 프롬프트보다 낫다."}},{"@type":"Question","name":"AI 프롬프트 마케팅에서 프롬프트를 팀이 공유할 때 주의할 점은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"프롬프트는 작성 시점의 브랜드 상황과 타깃을 반영한다. 공유할 때는 프롬프트 본문만이 아니라 작성 배경(어떤 캠페인, 어떤 독자, 어떤 채널)을 함께 문서화해야 한다. 배경 없이 프롬프트만 공유하면 다른 맥락에 잘못 적용될 가능성이 생긴다."}},{"@type":"Question","name":"생성형 AI가 만든 마케팅 콘텐츠를 그대로 사용해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"생성형 AI의 출력물은 초안으로 다루는 것이 원칙이다. 사실 관계 확인, 브랜드 보이스 검수, 법적 표현 검토는 사람이 수행해야 한다. AI가 줄이는 것은 초안 작성 시간이지, 콘텐츠 책임의 소재가 아니다. 다음 글에서는 RCSF 구조를 실제 업종별로 적용한 프롬프트 템플릿 10종을 공개한다. 업종별 변수 설정 방법과 팀 내 프롬프트 자산화 프로세스도 함께 다룬다. 그로스 마케팅 구조에 대해 더 알고 싶다면 Reinventing의 플라이휠 그로스 접근 방식을 확인해 보세요. Reinventing 알아보기 →"}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">AI 콘텐츠 & 프롬프트</span><span class="post-date">2026. 5. 28.</span></div>
   <h1 class="post-title">AI 프롬프트 마케팅, 설계 방식이 결과물의 수준을 가른다</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1518734549841-b417d28c22aa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwyM3x8bWFya2V0aW5nJTIwYW5hbHl0aWNzJTIwZGFzaGJvYXJkfGVufDF8MHx8fDE3Nzk5Mjg4NTR8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="AI 프롬프트 마케팅, 설계 방식이 결과물의 수준을 가른다" style="width:100%;height:400px;object-fit:cover;border-radius:12px;"></figure>
@@ -153,7 +146,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">생성형 AI의 출력물은 초안으로 다루는 것이 원칙이다. 사실 관계 확인, 브랜드 보이스 검수, 법적 표현 검토는 사람이 수행해야 한다. AI가 줄이는 것은 초안 작성 시간이지, 콘텐츠 책임의 소재가 아니다.</p>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다음 글에서는 RCSF 구조를 실제 업종별로 적용한 프롬프트 템플릿 10종을 공개한다. 업종별 변수 설정 방법과 팀 내 프롬프트 자산화 프로세스도 함께 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border:1px solid #4c1d95;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">그로스 마케팅 구조에 대해 더 알고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing의 플라이휠 그로스 접근 방식을 확인해 보세요.</p><a href="https://www.reinventing.kr/?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-029&utm_content=reinventing_main" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-029',cta_type:'reinventing_main',category:'AI 콘텐츠 & 프롬프트'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#6366f1,#2563eb);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Reinventing 알아보기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다음 글에서는 RCSF 구조를 실제 업종별로 적용한 프롬프트 템플릿 10종을 공개한다. 업종별 변수 설정 방법과 팀 내 프롬프트 자산화 프로세스도 함께 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border:1px solid #4c1d95;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">그로스 마케팅 구조에 대해 더 알고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing의 플라이휠 그로스 접근 방식을 확인해 보세요.</p><a href="https://www.reinventing.kr/?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-029&utm_content=reinventing_main" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#6366f1,#2563eb);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Reinventing 알아보기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

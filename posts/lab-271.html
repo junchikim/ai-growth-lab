@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>구글 스프레드시트 업무자동화, 왜 연결 단계에서 멈추는가 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="구글 스프레드시트 업무자동화가 연결 단계에서 멈추는 이유는 시트 구조에 있다. 트리거 열 설계, 탭 분리 문제, 상태값 통일까지 자동화 연결을 막는 원인과 해결 구조를 정리한다.">
 <meta property="og:title" content="구글 스프레드시트 업무자동화, 왜 연결 단계에서 멈추는가"><meta property="og:description" content="구글 스프레드시트 업무자동화가 연결 단계에서 멈추는 이유는 시트 구조에 있다. 트리거 열 설계, 탭 분리 문제, 상태값 통일까지 자동화 연결을 막는 원인과 해결 구조를 정리한다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-271.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-271.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"구글 스프레드시트 업무자동화, 왜 연결 단계에서 멈추는가","description":"구글 스프레드시트 업무자동화가 연결 단계에서 멈추는 이유는 시트 구조에 있다. 트리거 열 설계, 탭 분리 문제, 상태값 통일까지 자동화 연결을 막는 원인과 해결 구조를 정리한다.","image":"https://images.unsplash.com/photo-1580983223955-1f15adc474ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxOHx8c3ByZWFkc2hlZXQlMjB3b3JrZmxvdyUyMGF1dG9tYXRpb24lMjBsYXB0b3B8ZW58MXwwfHx8MTc4NzAxMzM4NHww&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-271.html"},"datePublished":"2026-08-18","dateModified":"2026-08-18"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"구글 스프레드시트 업무자동화, 왜 연결 단계에서 멈추는가","description":"구글 스프레드시트 업무자동화가 연결 단계에서 멈추는 이유는 시트 구조에 있다. 트리거 열 설계, 탭 분리 문제, 상태값 통일까지 자동화 연결을 막는 원인과 해결 구조를 정리한다.","image":"https://images.unsplash.com/photo-1580983223955-1f15adc474ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxOHx8c3ByZWFkc2hlZXQlMjB3b3JrZmxvdyUyMGF1dG9tYXRpb24lMjBsYXB0b3B8ZW58MXwwfHx8MTc4NzAxMzM4NHww&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-271.html"},"datePublished":"2026-08-18","dateModified":"2026-08-18"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"UERY 함수나 피벗으로 별도 탭에 구성한다.","acceptedAnswer":{"@type":"Answer","text":"이 세 원칙을 지키면 Zapier, Make, Apps Script 어느 도구를 써도 연결이 안정적으로 유지된다."}},{"@type":"Question","name":"구글 스프레드시트와 자동화 툴을 연결할 때 가장 먼저 확인해야 할 것은 무엇인가","acceptedAnswer":{"@type":"Answer","text":"시트의 1행이 헤더로 고정되어 있는지, 병합 셀이 없는지를 먼저 확인한다. 자동화 툴은 헤더 이름을 기준으로 열을 인식하기 때문에, 헤더가 없거나 병합 셀이 섞여 있으면 데이터를 정확하게 읽지 못한다. 시트를 열었을 때 1행 전체가 열 이름으로 채워져 있고, 2행부터 데이터가 시작되는 구조인지 확인하는 것이 출발점이다."}},{"@type":"Question","name":"월별로 탭을 나눠 관리하던 시트를 하나로 합치면 기존 수식이 깨지지 않는가","acceptedAnswer":{"@type":"Answer","text":"기존 수식이 탭 이름을 직접 참조하고 있다면 수정이 필요하다. 단일 탭으로 통합한 후에는 날짜 열을 기준으로 QUERY 함수나 필터를 사용해 기간별 데이터를 불러오는 방식으로 전환한다. 보고용 시트는 별도 탭에 두고, 원본 데이터 탭은 자동화 툴만 접근하도록 구분하면 수식 충돌 없이 운영할 수 있다."}},{"@type":"Question","name":"팀원마다 상태값을 다르게 입력하는 문제를 어떻게 막는가","acceptedAnswer":{"@type":"Answer","text":"구글 스프레드시트의 데이터 유효성 검사 기능으로 드롭다운 목록을 설정한다. 상태 열을 선택한 후 데이터 메뉴에서 데이터 유효성 검사를 열고, 허용 값 목록을 직접 입력한다. 목록에 없는 값은 입력이 거부되도록 설정하면 자동화 툴이 인식하는 값이 항상 일관되게 유지된다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">자동화 & 워크플로우</span><span class="post-date">2026. 8. 18.</span></div>
   <h1 class="post-title">구글 스프레드시트 업무자동화, 왜 연결 단계에서 멈추는가</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1580983223955-1f15adc474ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxOHx8c3ByZWFkc2hlZXQlMjB3b3JrZmxvdyUyMGF1dG9tYXRpb24lMjBsYXB0b3B8ZW58MXwwfHx8MTc4NzAxMzM4NHww&ixlib=rb-4.1.0&q=80&w=1080" alt="구글 스프레드시트 업무자동화, 왜 연결 단계에서 멈추는가" style="width:100%;height:400px;object-fit:cover;border-radius:12px;"></figure>
@@ -154,7 +147,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <h4 style="font-size:18px;font-weight:600;color:#e2e8f0;margin:32px 0 10px;">Q. 팀원마다 상태값을 다르게 입력하는 문제를 어떻게 막는가</h4>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">구글 스프레드시트의 데이터 유효성 검사 기능으로 드롭다운 목록을 설정한다. 상태 열을 선택한 후 데이터 메뉴에서 데이터 유효성 검사를 열고, 허용 값 목록을 직접 입력한다. 목록에 없는 값은 입력이 거부되도록 설정하면 자동화 툴이 인식하는 값이 항상 일관되게 유지된다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-271&utm_content=flywheel_consult" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-271',cta_type:'flywheel_consult',category:'자동화 & 워크플로우'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">구글 스프레드시트의 데이터 유효성 검사 기능으로 드롭다운 목록을 설정한다. 상태 열을 선택한 후 데이터 메뉴에서 데이터 유효성 검사를 열고, 허용 값 목록을 직접 입력한다. 목록에 없는 값은 입력이 거부되도록 설정하면 자동화 툴이 인식하는 값이 항상 일관되게 유지된다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-271&utm_content=flywheel_consult" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

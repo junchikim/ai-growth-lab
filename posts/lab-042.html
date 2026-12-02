@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>리텐션 지표를 높이는 3가지 그로스 루프 설계 원칙 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="리텐션 그로스 루프를 설계하는 3가지 원칙을 정리했다. 행동-보상 간격 최소화, 누적 가치 설계, 사회적 루프 확장을 통해 외부 자극 없이도 사용자가 스스로 돌아오는 구조를 만드는 방법을 다룬다.">
 <meta property="og:title" content="리텐션 지표를 높이는 3가지 그로스 루프 설계 원칙"><meta property="og:description" content="리텐션 그로스 루프를 설계하는 3가지 원칙을 정리했다. 행동-보상 간격 최소화, 누적 가치 설계, 사회적 루프 확장을 통해 외부 자극 없이도 사용자가 스스로 돌아오는 구조를 만드는 방법을 다룬다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-042.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-042.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"리텐션 지표를 높이는 3가지 그로스 루프 설계 원칙","description":"리텐션 그로스 루프를 설계하는 3가지 원칙을 정리했다. 행동-보상 간격 최소화, 누적 가치 설계, 사회적 루프 확장을 통해 외부 자극 없이도 사용자가 스스로 돌아오는 구조를 만드는 방법을 다룬다.","image":"https://images.unsplash.com/photo-1674027001838-09e049c47212?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxNnx8cmV0ZW50aW9uJTIwYW5hbHl0aWNzJTIwZGFzaGJvYXJkJTIwbG9vcHxlbnwxfDB8fHwxNzgwNDQ0ODkwfDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-042.html"},"datePublished":"2026-06-03","dateModified":"2026-06-03"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"리텐션 지표를 높이는 3가지 그로스 루프 설계 원칙","description":"리텐션 그로스 루프를 설계하는 3가지 원칙을 정리했다. 행동-보상 간격 최소화, 누적 가치 설계, 사회적 루프 확장을 통해 외부 자극 없이도 사용자가 스스로 돌아오는 구조를 만드는 방법을 다룬다.","image":"https://images.unsplash.com/photo-1674027001838-09e049c47212?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxNnx8cmV0ZW50aW9uJTIwYW5hbHl0aWNzJTIwZGFzaGJvYXJkJTIwbG9vcHxlbnwxfDB8fHwxNzgwNDQ0ODkwfDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-042.html"},"datePublished":"2026-06-03","dateModified":"2026-06-03"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"uisition)에 자원을 집중하고, 리텐션은 CRM 자동화 몇 개로 때운다. 그 결과 사용자는 첫 경험 이후 돌아올 이유를 찾지 못한다.","acceptedAnswer":{"@type":"Answer","text":"리텐션 문제의 핵심은 가치 전달 시점 에 있다. 사용자가 서비스를 다시 열었을 때 '어제보다 나아진 무언가'를 느끼지 못하면, 이탈은 자연스러운 결과다. 쿠폰은 그 순간을 일시적으로 막을 뿐, 루프를 만들지 않는다. 그로스 루프는 다르다. 사용자의 행동이 다음 행동을 유발하는 구조다. 루프가 작동하면 외부 자극 없이도 사용자가 스스로 돌아온다."}},{"@type":"Question","name":"리텐션 그로스 루프와 일반 CRM 자동화는 어떻게 다른가?","acceptedAnswer":{"@type":"Answer","text":"CRM 자동화는 외부에서 사용자를 다시 불러오는 방식이다. 이메일, 알림, 쿠폰이 대표적이다. 리텐션 그로스 루프는 제품 내부에서 사용자가 스스로 돌아오는 이유를 만드는 구조다. 전자는 비용이 들고 사용자가 피로를 느낄수록 효과가 줄어든다. 후자는 사용자가 많아질수록 루프가 강해진다."}},{"@type":"Question","name":"초기 스타트업도 그로스 루프를 설계할 수 있는가?","acceptedAnswer":{"@type":"Answer","text":"가능하다. 오히려 초기일수록 루프를 먼저 설계하는 것이 유리하다. 사용자 수가 적을 때 루프의 작동 여부를 빠르게 검증하고 수정할 수 있기 때문이다. 핵심 행동 하나를 정하고, 그 행동 직후의 보상 경험부터 설계하는 것으로 시작한다."}},{"@type":"Question","name":"B2B 서비스에서 리텐션 그로스 루프를 적용하기 어려운 이유는 무엇인가?","acceptedAnswer":{"@type":"Answer","text":"B2B에서는 실제 사용자(end user)와 구매 결정자(buyer)가 다른 경우가 많다. 루프가 end user에게만 작동하면 갱신 결정을 내리는 buyer에게 가치가 전달되지 않는다. B2B 루프 설계는 두 역할 모두에게 누적 가치가 보이는 구조를 만드는 것이 핵심이다. CRM을 발송 도구가 아닌 운영 시스템으로 바꾸고 싶다면 Retous는 고객의 상태를 추적하고, 행동 기반 자동화 캠페인을 설계하는 CRM 솔루션입니다. Retous 알아보기 →"}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">CRM & 그로스</span><span class="post-date">2026. 6. 3.</span></div>
   <h1 class="post-title">리텐션 지표를 높이는 3가지 그로스 루프 설계 원칙</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1674027001838-09e049c47212?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxNnx8cmV0ZW50aW9uJTIwYW5hbHl0aWNzJTIwZGFzaGJvYXJkJTIwbG9vcHxlbnwxfDB8fHwxNzgwNDQ0ODkwfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="리텐션 지표를 높이는 3가지 그로스 루프 설계 원칙" style="width:100%;height:400px;object-fit:cover;border-radius:12px;"></figure>
@@ -156,7 +149,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;"><strong style="color:#f1f5f9;font-weight:700;">Q. B2B 서비스에서 리텐션 그로스 루프를 적용하기 어려운 이유는 무엇인가?</strong></p>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">B2B에서는 실제 사용자(end user)와 구매 결정자(buyer)가 다른 경우가 많다. 루프가 end user에게만 작동하면 갱신 결정을 내리는 buyer에게 가치가 전달되지 않는다. B2B 루프 설계는 두 역할 모두에게 누적 가치가 보이는 구조를 만드는 것이 핵심이다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid #065f46;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">CRM을 발송 도구가 아닌 운영 시스템으로 바꾸고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#6ee7b7;line-height:1.6;">Retous는 고객의 상태를 추적하고, 행동 기반 자동화 캠페인을 설계하는 CRM 솔루션입니다.</p><a href="https://www.reinventing.kr/retous?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-042&utm_content=retous_main" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-042',cta_type:'retous_main',category:'CRM & 그로스'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#059669,#0d9488);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Retous 알아보기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">B2B에서는 실제 사용자(end user)와 구매 결정자(buyer)가 다른 경우가 많다. 루프가 end user에게만 작동하면 갱신 결정을 내리는 buyer에게 가치가 전달되지 않는다. B2B 루프 설계는 두 역할 모두에게 누적 가치가 보이는 구조를 만드는 것이 핵심이다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#022c22,#064e3b);border:1px solid #065f46;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">CRM을 발송 도구가 아닌 운영 시스템으로 바꾸고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#6ee7b7;line-height:1.6;">Retous는 고객의 상태를 추적하고, 행동 기반 자동화 캠페인을 설계하는 CRM 솔루션입니다.</p><a href="https://www.reinventing.kr/retous?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-042&utm_content=retous_main" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#059669,#0d9488);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Retous 알아보기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

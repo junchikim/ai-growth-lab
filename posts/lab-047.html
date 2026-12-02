@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>AI 마케팅 실험을 N번 반복해도 학습이 쌓이지 않는 진짜 원인 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="AI 마케팅 실험을 반복해도 학습이 쌓이지 않는 이유는 실험 횟수가 아닌 구조의 문제다. 가설 설계, 변수 기록, 실험 연결 방법을 업종별 사례와 함께 정리했다.">
 <meta property="og:title" content="AI 마케팅 실험을 N번 반복해도 학습이 쌓이지 않는 진짜 원인"><meta property="og:description" content="AI 마케팅 실험을 반복해도 학습이 쌓이지 않는 이유는 실험 횟수가 아닌 구조의 문제다. 가설 설계, 변수 기록, 실험 연결 방법을 업종별 사례와 함께 정리했다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-047.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-047.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 마케팅 실험을 N번 반복해도 학습이 쌓이지 않는 진짜 원인","description":"AI 마케팅 실험을 반복해도 학습이 쌓이지 않는 이유는 실험 횟수가 아닌 구조의 문제다. 가설 설계, 변수 기록, 실험 연결 방법을 업종별 사례와 함께 정리했다.","image":"https://images.unsplash.com/photo-1614028674026-a65e31bfd27c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxN3x8bWFya2V0aW5nJTIwYW5hbHl0aWNzJTIwZGFzaGJvYXJkJTIwbGFwdG9wfGVufDF8MHx8fDE3ODA1MzIxNjd8MA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-047.html"},"datePublished":"2026-06-04","dateModified":"2026-06-04"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 마케팅 실험을 N번 반복해도 학습이 쌓이지 않는 진짜 원인","description":"AI 마케팅 실험을 반복해도 학습이 쌓이지 않는 이유는 실험 횟수가 아닌 구조의 문제다. 가설 설계, 변수 기록, 실험 연결 방법을 업종별 사례와 함께 정리했다.","image":"https://images.unsplash.com/photo-1614028674026-a65e31bfd27c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxN3x8bWFya2V0aW5nJTIwYW5hbHl0aWNzJTIwZGFzaGJvYXJkJTIwbGFwdG9wfGVufDF8MHx8fDE3ODA1MzIxNjd8MA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-047.html"},"datePublished":"2026-06-04","dateModified":"2026-06-04"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI 실험 횟수가 적어도 학습이 쌓일 수 있는가","acceptedAnswer":{"@type":"Answer","text":"횟수보다 구조가 결정한다. 가설-변수-연결 구조를 갖춘 실험 5회는 구조 없는 실험 50회보다 더 많은 원리를 축적한다. 실험 빈도를 높이기 전에 기록 체계를 먼저 갖춰야 한다."}},{"@type":"Question","name":"소규모 팀에서 실험 로그를 관리하는 현실적인 방법은 무엇인가","acceptedAnswer":{"@type":"Answer","text":"스프레드시트 하나로 충분하다. 가설, 변수, 결과 수치, 해석, 다음 연결 항목만 유지해도 6개월 후 의미 있는 패턴이 보인다. 복잡한 툴 도입보다 기록 습관이 먼저다."}},{"@type":"Question","name":"AI가 생성한 콘텐츠의 성과를 AI 덕분이라고 볼 수 있는 기준은 무엇인가","acceptedAnswer":{"@type":"Answer","text":"AI 기여도를 분리하려면 AI 생성 버전과 사람이 작성한 버전을 동일 조건에서 비교하는 실험이 필요하다. 이 비교 실험 없이는 AI 효과와 메시지 효과를 구분할 수 없다. 분기에 한 번이라도 이 기준 실험을 포함시켜야 한다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">AI 실무 활용</span><span class="post-date">2026. 6. 4.</span></div>
   <h1 class="post-title">AI 마케팅 실험을 N번 반복해도 학습이 쌓이지 않는 진짜 원인</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1614028674026-a65e31bfd27c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxN3x8bWFya2V0aW5nJTIwYW5hbHl0aWNzJTIwZGFzaGJvYXJkJTIwbGFwdG9wfGVufDF8MHx8fDE3ODA1MzIxNjd8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="AI 마케팅 실험을 N번 반복해도 학습이 쌓이지 않는 진짜 원인" style="width:100%;height:400px;object-fit:cover;border-radius:12px;"></figure>
@@ -184,7 +177,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">AI 기여도를 분리하려면 AI 생성 버전과 사람이 작성한 버전을 동일 조건에서 비교하는 실험이 필요하다. 이 비교 실험 없이는 AI 효과와 메시지 효과를 구분할 수 없다. 분기에 한 번이라도 이 기준 실험을 포함시켜야 한다.</p>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다음 글에서는 이 프레임워크를 실제 실험 설계 템플릿으로 구체화하는 방법을 다룬다. 가설 작성법부터 프롬프트 변수 분류 기준까지, 팀에서 바로 적용할 수 있는 형식으로 정리할 예정이다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-047&utm_content=flywheel_consult" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-047',cta_type:'flywheel_consult',category:'AI 실무 활용'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다음 글에서는 이 프레임워크를 실제 실험 설계 템플릿으로 구체화하는 방법을 다룬다. 가설 작성법부터 프롬프트 변수 분류 기준까지, 팀에서 바로 적용할 수 있는 형식으로 정리할 예정이다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-047&utm_content=flywheel_consult" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

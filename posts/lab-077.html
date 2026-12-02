@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>AI 프롬프트 템플릿을 많이 쌓을수록 실제 카피 설득력이 떨어지는 이유 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="AI 프롬프트 템플릿을 많이 쌓아도 카피 설득력이 오르지 않는 이유와, 맥락 우선 설계로 출력 품질을 바꾸는 프레임워크를 업종별 사례와 함께 설명한다.">
 <meta property="og:title" content="AI 프롬프트 템플릿을 많이 쌓을수록 실제 카피 설득력이 떨어지는 이유"><meta property="og:description" content="AI 프롬프트 템플릿을 많이 쌓아도 카피 설득력이 오르지 않는 이유와, 맥락 우선 설계로 출력 품질을 바꾸는 프레임워크를 업종별 사례와 함께 설명한다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-077.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-077.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 프롬프트 템플릿을 많이 쌓을수록 실제 카피 설득력이 떨어지는 이유","description":"AI 프롬프트 템플릿을 많이 쌓아도 카피 설득력이 오르지 않는 이유와, 맥락 우선 설계로 출력 품질을 바꾸는 프레임워크를 업종별 사례와 함께 설명한다.","image":"https://images.unsplash.com/photo-1417733403748-83bbc7c05140?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxN3x8QUklMjB3cml0aW5nJTIwbGFwdG9wJTIwY29udGVudCUyMHdvcmtmbG93fGVufDF8MHx8fDE3ODE0ODQwNTV8MA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-077.html"},"datePublished":"2026-06-15","dateModified":"2026-06-15"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI 프롬프트 템플릿을 많이 쌓을수록 실제 카피 설득력이 떨어지는 이유","description":"AI 프롬프트 템플릿을 많이 쌓아도 카피 설득력이 오르지 않는 이유와, 맥락 우선 설계로 출력 품질을 바꾸는 프레임워크를 업종별 사례와 함께 설명한다.","image":"https://images.unsplash.com/photo-1417733403748-83bbc7c05140?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxN3x8QUklMjB3cml0aW5nJTIwbGFwdG9wJTIwY29udGVudCUyMHdvcmtmbG93fGVufDF8MHx8fDE3ODE0ODQwNTV8MA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-077.html"},"datePublished":"2026-06-15","dateModified":"2026-06-15"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI 프롬프트 템플릿을 아예 쓰지 않는 것이 나은가","acceptedAnswer":{"@type":"Answer","text":"아니다. 템플릿 자체가 문제가 아니라, 템플릿을 맥락 없이 적용하는 방식이 문제다. 독자 상태와 설득 목표를 입력값으로 포함한 템플릿은 생산성과 설득력을 동시에 유지할 수 있다."}},{"@type":"Question","name":"어떤 프롬프트 구조가 카피 설득력을 높이는가","acceptedAnswer":{"@type":"Answer","text":"구조보다 입력값이 먼저다. 독자의 인식 단계, 저항 지점, 바꿔야 할 판단 하나를 명시한 프롬프트는 어떤 구조를 써도 평균값 이상의 출력을 낸다. 구조는 그 다음에 선택한다."}},{"@type":"Question","name":"템플릿을 많이 보유한 팀은 어떻게 전환해야 하는가","acceptedAnswer":{"@type":"Answer","text":"보유한 템플릿을 업종별, 독자 상태별로 분류하는 작업부터 시작한다. 분류 과정에서 맥락 없이 재사용되던 템플릿이 자연스럽게 걸러진다. 이후 각 템플릿에 독자 상태 입력란을 추가하는 방식으로 재설계한다. 다음 글에서는 이 프레임워크를 실제 카피 작성 프로세스에 적용하는 단계별 워크플로를 다룬다. 그로스 마케팅 구조에 대해 더 알고 싶다면 Reinventing의 플라이휠 그로스 접근 방식을 확인해 보세요. Reinventing 알아보기 →"}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">AI 콘텐츠 & 프롬프트</span><span class="post-date">2026. 6. 15.</span></div>
   <h1 class="post-title">AI 프롬프트 템플릿을 많이 쌓을수록 실제 카피 설득력이 떨어지는 이유</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1417733403748-83bbc7c05140?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxN3x8QUklMjB3cml0aW5nJTIwbGFwdG9wJTIwY29udGVudCUyMHdvcmtmbG93fGVufDF8MHx8fDE3ODE0ODQwNTV8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="AI 프롬프트 템플릿을 많이 쌓을수록 실제 카피 설득력이 떨어지는 이유" style="width:100%;height:400px;object-fit:cover;border-radius:12px;"></figure>
@@ -161,7 +154,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 <p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;"><strong style="color:#f1f5f9;font-weight:700;">Q. 템플릿을 많이 보유한 팀은 어떻게 전환해야 하는가</strong></p>
 <p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">보유한 템플릿을 업종별, 독자 상태별로 분류하는 작업부터 시작한다. 분류 과정에서 맥락 없이 재사용되던 템플릿이 자연스럽게 걸러진다. 이후 각 템플릿에 독자 상태 입력란을 추가하는 방식으로 재설계한다.</p>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다음 글에서는 이 프레임워크를 실제 카피 작성 프로세스에 적용하는 단계별 워크플로를 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border:1px solid #4c1d95;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">그로스 마케팅 구조에 대해 더 알고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing의 플라이휠 그로스 접근 방식을 확인해 보세요.</p><a href="https://www.reinventing.kr/?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-077&utm_content=reinventing_main" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-077',cta_type:'reinventing_main',category:'AI 콘텐츠 & 프롬프트'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#6366f1,#2563eb);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Reinventing 알아보기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다음 글에서는 이 프레임워크를 실제 카피 작성 프로세스에 적용하는 단계별 워크플로를 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#1e3a5f);border:1px solid #4c1d95;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">그로스 마케팅 구조에 대해 더 알고 싶다면</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing의 플라이휠 그로스 접근 방식을 확인해 보세요.</p><a href="https://www.reinventing.kr/?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-077&utm_content=reinventing_main" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#6366f1,#2563eb);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">Reinventing 알아보기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>

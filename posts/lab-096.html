@@ -1,21 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W8F8PVCQ');</script>
-<!-- End Google Tag Manager -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>그로스 자동화 실험을 반복할수록 실제 유효 데이터가 줄어드는 이유 | AI Growth Lab</title>
-<link rel="icon" type="image/png" href="https://ai-growth-lab.reinventing.kr/logo.png">
-<link rel="apple-touch-icon" href="https://ai-growth-lab.reinventing.kr/logo.png">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../logo.png">
 <meta name="theme-color" content="#0a0f1e">
 <meta name="description" content="그로스 자동화 실험을 반복할수록 유효 데이터가 줄어드는 구조적 원인과, 데이터 품질을 유지하면서 실험을 운영하는 프레임워크를 업종별 사례와 함께 설명한다.">
 <meta property="og:title" content="그로스 자동화 실험을 반복할수록 실제 유효 데이터가 줄어드는 이유"><meta property="og:description" content="그로스 자동화 실험을 반복할수록 유효 데이터가 줄어드는 구조적 원인과, 데이터 품질을 유지하면서 실험을 운영하는 프레임워크를 업종별 사례와 함께 설명한다.">
-<meta property="og:url" content="https://ai-growth-lab.reinventing.kr/posts/lab-096.html">
-<link rel="canonical" href="https://ai-growth-lab.reinventing.kr/posts/lab-096.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"그로스 자동화 실험을 반복할수록 실제 유효 데이터가 줄어드는 이유","description":"그로스 자동화 실험을 반복할수록 유효 데이터가 줄어드는 구조적 원인과, 데이터 품질을 유지하면서 실험을 운영하는 프레임워크를 업종별 사례와 함께 설명한다.","image":"https://images.unsplash.com/photo-1555066931-bf19f8fd1085?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxOXx8QUIlMjB0ZXN0aW5nJTIwZGFzaGJvYXJkJTIwZGF0YSUyMGFuYWx5dGljcyUyMGxhcHRvcHxlbnwxfDB8fHwxNzgyMDg3MzcwfDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"https://ai-growth-lab.reinventing.kr/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://ai-growth-lab.reinventing.kr/posts/lab-096.html"},"datePublished":"2026-06-22","dateModified":"2026-06-22"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"그로스 자동화 실험을 반복할수록 실제 유효 데이터가 줄어드는 이유","description":"그로스 자동화 실험을 반복할수록 유효 데이터가 줄어드는 구조적 원인과, 데이터 품질을 유지하면서 실험을 운영하는 프레임워크를 업종별 사례와 함께 설명한다.","image":"https://images.unsplash.com/photo-1555066931-bf19f8fd1085?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxOXx8QUIlMjB0ZXN0aW5nJTIwZGFzaGJvYXJkJTIwZGF0YSUyMGFuYWx5dGljcyUyMGxhcHRvcHxlbnwxfDB8fHwxNzgyMDg3MzcwfDA&ixlib=rb-4.1.0&q=80&w=1080","author":{"@type":"Organization","name":"Reinventing","url":"https://www.reinventing.kr/"},"publisher":{"@type":"Organization","name":"Reinventing","logo":{"@type":"ImageObject","url":"../logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"lab-096.html"},"datePublished":"2026-06-22","dateModified":"2026-06-22"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"그로스 자동화 실험에서 유효 데이터와 무효 데이터를 구분하는 기준은 무엇인가","acceptedAnswer":{"@type":"Answer","text":"실험 종료 후 다음 세 조건을 충족하는 경우에만 유효 데이터로 분류한다. 첫째, 실험 기간 동안 동일 세그먼트에 작동한 다른 실험이 없거나 변수 독립성이 확보된 경우. 둘째, 사전에 정의된 최소 샘플 크기에 도달한 경우. 셋째, 실험 설계 의도와 측정 지표가 사전에 문서화된 경우. 이 세 조건 중 하나라도 미충족이면 참고 데이터로 분류하고 의사결정의 근거로 직접 사용하지 않는다."}},{"@type":"Question","name":"실험 자동화를 유지하면서 데이터 품질을 높이는 현실적인 방법은 무엇인가","acceptedAnswer":{"@type":"Answer","text":"자동화 워크플로 자체를 수정하는 것이 가장 현실적인 접근이다. 실험 배포 트리거 앞에 가설 입력 단계를 추가하고, 동시 실험 수를 초과할 경우 배포를 자동 대기 상태로 전환하는 로직을 삽입한다. 생성형 AI를 활용해 가설 문서 초안을 자동 생성하고 담당자가 검토하는 반자동화 방식을 적용하면, 실험 속도를 크게 낮추지 않고도 메타데이터 확보율을 높일 수 있다."}},{"@type":"Question","name":"실험 데이터가 오염됐다고 판단할 수 있는 신호는 무엇인가","acceptedAnswer":{"@type":"Answer","text":"세 가지 신호를 기준으로 삼는다. 첫째, 동일 지표에 대해 연속된 실험 결과가 서로 모순되는 방향을 가리킬 때. 둘째, 실험 승자로 선언된 변형을 전체 적용했을 때 예측된 지표 개선이 나타나지 않을 때. 셋째, 실험 결과의 효과 크기(effect size)가 통계적으로 유의미하지만 비즈니스적으로 의미 없는 수준(예: 전환율 0.01% 차이)일 때. 이 신호들이 반복되면 데이터 오염 가능성을 먼저 점검한다."}}]}</script>
-<meta property="og:image" content="https://ai-growth-lab.reinventing.kr/logo.png">
+<meta property="og:image" content="../logo.png">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#0a0f1e;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;}
@@ -61,20 +57,17 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8F8PVCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <nav><div class="nav-inner">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="logo">AI Growth Lab</a>
+  <a href="../index.html" class="logo">AI Growth Lab</a>
   <div class="nav-links">
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=crm">CRM & 그로스</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=ai">AI 실무 활용</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=automation">자동화 & 워크플로우</a>
-    <a href="https://ai-growth-lab.reinventing.kr/?cat=content">AI 콘텐츠 & 프롬프트</a>
+    <a href="../index.html?cat=crm">CRM & 그로스</a>
+    <a href="../index.html?cat=ai">AI 실무 활용</a>
+    <a href="../index.html?cat=automation">자동화 & 워크플로우</a>
+    <a href="../index.html?cat=content">AI 콘텐츠 & 프롬프트</a>
   </div>
 </div></nav>
 <div class="post-container">
-  <a href="https://ai-growth-lab.reinventing.kr/" class="back-link">← 전체 글 목록</a>
+  <a href="../index.html" class="back-link">← 전체 글 목록</a>
   <div class="post-meta"><span class="cat-badge">AI 실무 활용</span><span class="post-date">2026. 6. 22.</span></div>
   <h1 class="post-title">그로스 자동화 실험을 반복할수록 실제 유효 데이터가 줄어드는 이유</h1>
   <div class="post-content"><figure style="margin:0 0 32px;"><img src="https://images.unsplash.com/photo-1555066931-bf19f8fd1085?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MzkwNjB8MHwxfHNlYXJjaHwxOXx8QUIlMjB0ZXN0aW5nJTIwZGFzaGJvYXJkJTIwZGF0YSUyMGFuYWx5dGljcyUyMGxhcHRvcHxlbnwxfDB8fHwxNzgyMDg3MzcwfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="그로스 자동화 실험을 반복할수록 실제 유효 데이터가 줄어드는 이유" style="width:100%;height:400px;object-fit:cover;border-radius:12px;"></figure>
@@ -138,7 +131,7 @@ footer p{font-size:13px;color:#475569;} footer a{color:#818cf8;}
 
 <p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">세 가지 신호를 기준으로 삼는다. 첫째, 동일 지표에 대해 연속된 실험 결과가 서로 모순되는 방향을 가리킬 때. 둘째, 실험 승자로 선언된 변형을 전체 적용했을 때 예측된 지표 개선이 나타나지 않을 때. 셋째, 실험 결과의 효과 크기(effect size)가 통계적으로 유의미하지만 비즈니스적으로 의미 없는 수준(예: 전환율 0.01% 차이)일 때. 이 신호들이 반복되면 데이터 오염 가능성을 먼저 점검한다.</p>
 
-<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다음 글에서는 오염된 실험 데이터를 소급해서 정리하고, 신뢰 가능한 실험 이력을 재구축하는 구체적인 프로세스를 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-096&utm_content=flywheel_consult" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',content_id:'LAB-096',cta_type:'flywheel_consult',category:'AI 실무 활용'});" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
+<p style="margin:0 0 22px;line-height:1.9;font-size:16px;color:#cbd5e1;">다음 글에서는 오염된 실험 데이터를 소급해서 정리하고, 신뢰 가능한 실험 이력을 재구축하는 구체적인 프로세스를 다룬다.</p><div style="margin:48px 0;padding:32px 36px;background:linear-gradient(135deg,#1e1b4b,#312e81);border:1px solid #4338ca;border-radius:12px;text-align:center;"><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#ffffff;">지금 우리 팀의 그로스 구조를 점검할 시점인가요?</p><p style="margin:0 0 20px;font-size:14px;color:#a5b4fc;line-height:1.6;">Reinventing은 마케팅 구조를 진단하고, 유입·유지·매출이 실제로 작동하는 성장 시스템을 설계합니다.</p><a href="https://www.reinventing.kr/flyWheelGrowth?utm_source=ai-growth-lab&utm_medium=blog&utm_campaign=LAB-096&utm_content=flywheel_consult" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;border-radius:8px;font-size:14px;font-weight:600;">플라이휠 그로스 진단 문의하기 →</a></div></div>
   <div class="post-footer"><em>AI Growth Lab은 <a href="https://www.reinventing.kr/">Reinventing</a>이 운영하는 그로스 마케팅 인사이트 미디어입니다.</em></div>
 </div>
 <footer><p>AI Growth Lab · <a href="https://www.reinventing.kr/">Reinventing</a> · <a href="https://www.reinventing.kr/retous">Retous</a> · <a href="https://www.reinventing.kr/flyWheelGrowth">플라이휠 그로스 컨설팅</a></p></footer>
